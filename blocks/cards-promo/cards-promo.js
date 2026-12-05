@@ -15,9 +15,24 @@ export default function decorate(block) {
     ul.append(li);
   });
   ul.querySelectorAll('picture > img').forEach((img) => {
+    const url = new URL(img.src, window.location.href);
+    if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
     const optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
     moveInstrumentation(img, optimizedPic.querySelector('img'));
     img.closest('picture').replaceWith(optimizedPic);
+  });
+  /* keep the title's last word and its chevron together */
+  ul.querySelectorAll('h2 a, h3 a, h4 a').forEach((a) => {
+    const text = a.lastChild;
+    if (!text || text.nodeType !== Node.TEXT_NODE) return;
+    const match = text.textContent.match(/^([\s\S]*?)(\S+)\s*$/);
+    if (!match) return;
+    const [, head, lastWord] = match;
+    const end = document.createElement('span');
+    end.className = 'cards-promo-title-end';
+    end.textContent = lastWord;
+    text.textContent = head;
+    a.append(end);
   });
   block.textContent = '';
   block.append(ul);

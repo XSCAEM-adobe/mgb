@@ -1,79 +1,86 @@
-/* hero-banner — full-bleed photographic banner with knockout text + yellow CTA */
-.hero-banner-container .hero-banner-wrapper {
-  max-width: unset;
+/*
+ * hero-banner — full-bleed poster image behind a large white H1 (source .search-hero).
+ * Rows: 1) picture (background poster), 2) heading.
+ * The block reserves --hero-banner-overlap below the heading and pulls the following
+ * content (the search-tabbed panel) up over the poster with a matching negative margin,
+ * reproducing the source where the poster spans the search panel too.
+ */
+main > .section > .hero-banner-wrapper {
+  max-width: none;
   padding: 0;
 }
 
 .hero-banner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 536px;
-  padding: 48px 24px;
-  overflow: hidden;
-  color: var(--background-color);
-}
+  /* source: dialog height (331px) + section bottom padding (54px) */
+  --hero-banner-overlap: 385px;
 
-/* background photo */
-.hero-banner picture {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-
-.hero-banner picture img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* dark scrim so knockout text stays legible */
-.hero-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgb(0 0 0 / 70%) 0%, rgb(0 0 0 / 35%) 55%, rgb(0 0 0 / 10%) 100%);
+  display: grid;
+  grid-template: 1fr / 1fr;
+  min-height: 571px;
+  margin-bottom: calc(-1 * var(--hero-banner-overlap));
+  background-color: var(--color-blue);
+  color: var(--color-white);
 }
 
 .hero-banner > div {
-  max-width: 1200px;
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* heading row: source section padding-top 64px + header margin-top 128px */
+.hero-banner > div:not(:has(picture)) {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  padding: 192px max(var(--global-inline-gutter), calc((100% - var(--max-width)) / 2))
+    calc(40px + var(--hero-banner-overlap));
+}
+
+/* poster row */
+.hero-banner > div:has(picture) {
+  align-self: stretch;
+  overflow: hidden;
+}
+
+/* source header reserves 64px on the right for the play/pause control */
+.hero-banner > div:not(:has(picture)) > div {
+  padding-right: 64px;
+}
+
+.hero-banner > div:has(picture) > div,
+.hero-banner picture {
+  display: block;
+  height: 100%;
+}
+
+.hero-banner picture img {
+  display: block;
   width: 100%;
-  margin: 0 auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 
-.hero-banner h1,
-.hero-banner h2 {
-  margin: 0 0 0.25em;
-  max-width: 640px;
-  color: var(--background-color);
+.hero-banner h1 {
+  max-width: 880px;
+  margin: 0;
+  color: var(--color-white);
   font-family: var(--heading-font-family);
-  font-weight: var(--font-weight-bold);
-  font-size: var(--heading-font-size-xxl);
-  line-height: 1.1;
-}
-
-.hero-banner p {
-  max-width: 520px;
-  margin: 0 0 1.5em;
-  font-size: 1.25rem;
-  line-height: 1.4;
-}
-
-.hero-banner a.button:any-link,
-.hero-banner p strong {
-  display: inline-block;
-  background-color: var(--brand-yellow);
-  color: var(--text-strong-color);
-  font-weight: var(--font-weight-semibold);
-  padding: 0.625em 1.5em;
-  border-radius: var(--border-radius);
+  font-weight: var(--font-weight-regular);
+  font-size: clamp(48px, calc(41.4545px + 1.8182vw), 64px);
+  line-height: 1.0938;
+  letter-spacing: normal;
+  text-wrap: balance;
 }
 
 @media (width >= 900px) {
   .hero-banner {
-    height: 536px;
-    padding: 64px 32px;
+    /* source: dialog height (177px) + section bottom padding (90px) */
+    --hero-banner-overlap: 267px;
+  }
+
+  /* source section padding-top 100px + header margin-top 180px */
+  .hero-banner > div:not(:has(picture)) {
+    padding-top: 280px;
   }
 }

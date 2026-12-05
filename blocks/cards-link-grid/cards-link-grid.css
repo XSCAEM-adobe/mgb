@@ -1,0 +1,118 @@
+/*
+ * cards-link-grid: outlined link tiles joined into one grid
+ * (source .wayfinding-grid-item-container). The 1px rules between tiles
+ * are the grid background showing through a 1px gap; the outer border and
+ * radius are clipped around the tiles.
+ */
+
+/* source .grid-items-wrapper margin-block-start (40px mobile, 56px desktop) */
+main > .section > .default-content-wrapper + .cards-link-grid-wrapper {
+  margin-top: var(--spacing-l);
+}
+
+.cards-link-grid ul {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--color-mgb-blue);
+  border-radius: var(--radius-l);
+  background-color: var(--color-mgb-blue);
+  background-clip: content-box;
+  list-style: none;
+}
+
+.cards-link-grid li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.cards-link-grid .cards-link-grid-card-body {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.cards-link-grid .cards-link-grid-card-body p {
+  display: flex;
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.cards-link-grid .cards-link-grid-card-image:empty {
+  display: none;
+}
+
+.cards-link-grid .cards-link-grid-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the whole tile is the link */
+main .cards-link-grid .cards-link-grid-card-body a:any-link {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  z-index: 0;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  padding: var(--spacing-m) var(--spacing-s) var(--spacing-m) 1.25rem;
+  background-color: var(--color-white);
+  color: var(--color-mgb-blue);
+  font-family: var(--body-font-family);
+  font-size: 24px;
+  font-weight: var(--font-weight-regular);
+  line-height: 29px;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* trailing chevron (source icon-chevron-right, 17x16), kept on the last word's line */
+.cards-link-grid .cards-link-grid-last-word {
+  white-space: nowrap;
+}
+
+.cards-link-grid .cards-link-grid-last-word::after {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='16' fill='none' viewBox='0 0 17 16'%3E%3Cpath stroke='%23003a96' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6.05115 3.33333L10.7178 7.99999L6.05115 12.6667'/%3E%3C/svg%3E");
+  padding-inline-start: 0.25rem;
+}
+
+main .cards-link-grid .cards-link-grid-card-body a:hover,
+main .cards-link-grid .cards-link-grid-card-body a:focus-visible {
+  z-index: 10;
+  outline: none;
+  color: var(--color-mgb-blue);
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  main > .section > .default-content-wrapper + .cards-link-grid-wrapper {
+    margin-top: 3.5rem;
+  }
+
+  /* one row, one column per tile (source --grid-columns: tile count) */
+  .cards-link-grid ul {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  main .cards-link-grid .cards-link-grid-card-body a:any-link {
+    padding: 2rem;
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  main .cards-link-grid .cards-link-grid-card-body a:hover,
+  main .cards-link-grid .cards-link-grid-card-body a:focus-visible {
+    background-color: var(--color-light-teal);
+  }
+}

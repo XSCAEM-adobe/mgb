@@ -1,0 +1,286 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.massgeneralbrigham.org/"
+      ],
+      "representativeUrl": "https://www.massgeneralbrigham.org/",
+      "description": "Mass General Brigham homepage: hero with tabbed search, quick links, services, stats bento grid, award banner, news and stories",
+      "blocks": [
+        {
+          "name": "hero-banner",
+          "instances": [
+            ".search-hero"
+          ]
+        },
+        {
+          "name": "search-tabbed",
+          "instances": [
+            ".search-dialog"
+          ]
+        },
+        {
+          "name": "cards-callouts",
+          "instances": [
+            ".get-care-callout"
+          ]
+        },
+        {
+          "name": "columns-services",
+          "instances": [
+            ".services-specialties-care"
+          ]
+        },
+        {
+          "name": "columns-intro",
+          "instances": [
+            ".callout-container .callout"
+          ]
+        },
+        {
+          "name": "cards-bento",
+          "instances": [
+            ".modular-card-grid"
+          ]
+        },
+        {
+          "name": "columns-feature",
+          "instances": [
+            ".featured-banner"
+          ]
+        },
+        {
+          "name": "cards-promo",
+          "instances": [
+            ".news-and-stories-featured-container"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            ".news-and-stories-slider"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Hero with search",
+          "selector": [
+            ".search-hero-container"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-banner",
+            "search-tabbed"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc2",
+          "name": "Get care quick links",
+          "selector": [
+            ".get-care-callout-container"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-callouts"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Comprehensive care services",
+          "selector": [
+            ".services-specialties-care-container"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-services"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "One system stats",
+          "selector": [
+            ".callout-container"
+          ],
+          "style": "light-teal",
+          "blocks": [
+            "columns-intro",
+            "cards-bento"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "National leader banner",
+          "selector": [
+            ".featured-banner-container"
+          ],
+          "style": "dark",
+          "blocks": [
+            "columns-feature"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc6",
+          "name": "News and stories",
+          "selector": [
+            ".news-and-stories-container"
+          ],
+          "style": "dark",
+          "blocks": [
+            "cards-promo",
+            "cards-news"
+          ],
+          "defaultContent": [
+            ".news-and-stories-preheader",
+            ".news-and-stories-headline",
+            ".news-and-stories-related-header"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "urls": [
+        "https://www.massgeneralbrigham.org/en/search/doctors",
+        "https://www.massgeneralbrigham.org/en/search/results"
+      ],
+      "representativeUrl": "https://www.massgeneralbrigham.org/en/search/doctors",
+      "description": "Mass General Brigham search pages: dark title band, tabbed search panel, then either doctor-finder landing content (statement, resource grid, media, Patient Gateway callout) or the faceted search results UI",
+      "blocks": [
+        {
+          "name": "search-tabbed",
+          "instances": [
+            ".search-dialog"
+          ]
+        },
+        {
+          "name": "cards-link-grid",
+          "instances": [
+            ".wayfinding-grid nav ul"
+          ]
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            ".media-content"
+          ]
+        },
+        {
+          "name": "columns-intro",
+          "instances": [
+            ".callout-container .callout"
+          ]
+        },
+        {
+          "name": "search-results",
+          "instances": [
+            ".search-filters-container .search-results"
+          ]
+        }
+      ],
+      "urlPattern": "/en/search/*",
+      "sections": [
+        {
+          "id": "s1",
+          "name": "Page title band",
+          "selector": [
+            ".search-hero-container"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": [
+            ".search-hero-container h1"
+          ]
+        },
+        {
+          "id": "s2",
+          "name": "Tabbed search panel",
+          "selector": [
+            ".search-dialog-container"
+          ],
+          "style": null,
+          "blocks": [
+            "search-tabbed"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s3",
+          "name": "Trusted Expert Care statement",
+          "selector": [
+            ".brand-statement-container"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            ".brand-statement h2",
+            ".brand-stat-description p",
+            ".brand-statement .cta-button"
+          ]
+        },
+        {
+          "id": "s4",
+          "name": "Patient Resources",
+          "selector": [
+            ".wayfinding-grid-container"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-link-grid"
+          ],
+          "defaultContent": [
+            ".wayfinding-grid h2",
+            ".wayfinding-grid > div p"
+          ]
+        },
+        {
+          "id": "s5",
+          "name": "Services and Treatments",
+          "selector": [
+            ".media-content-container"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s6",
+          "name": "Access Patient Gateway",
+          "selector": [
+            ".callout-container"
+          ],
+          "style": "light-teal",
+          "blocks": [
+            "columns-intro"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s7",
+          "name": "Search results",
+          "selector": [
+            ".search-filters-container"
+          ],
+          "style": null,
+          "blocks": [
+            "search-results"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

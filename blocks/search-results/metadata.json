@@ -1,0 +1,50 @@
+{
+  "variantName": "search-results",
+  "baseBlock": "search",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/en/search/results",
+    "originPage": "Search Results",
+    "sourceSelector": "#main .search-filters-container",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "medium",
+    "purpose": "faceted site-search results page: 'Narrow By Category' facet sidebar with counts, results summary, Sort by, removable facet pills, result list (category tag, title link with chevron, description), numbered pagination with ellipsis, Items per page; facets collapse behind a 'Filter (n)' panel on mobile",
+    "imagePattern": "none"
+  },
+  "contentPattern": {
+    "structure": "configuration only: optional key | value rows (Source, Query parameter, Results summary, Sort label, Sort options, Filter heading, Facet pill label, Facet values, Clear filters label, Items per page label, Items per page options, Pagination labels, No results heading, No filters message, No results message, Mobile filter labels, Empty query message). Every row is optional; an empty block uses the source labels and the bundled sample dataset. Results come from search-adapter.js at runtime and are never authored.",
+    "buttonCount": 0,
+    "imageCount": 0,
+    "hasDescription": false,
+    "hasCTA": false
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "dataAdapter": {
+    "module": "blocks/search-results/search-adapter.js",
+    "contract": "async search({ query, categories, sort, page, pageSize, config }) => { total, results: [{ title, url, category, description }], facets: [{ value, label, count }] }",
+    "defaultSource": "/blocks/search-results/sample-results.json"
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "site-wide search results pages driven by ?q=",
+      "faceted listings fed by a JSON dataset or a swappable search API"
+    ],
+    "notSuitableFor": [
+      "query entry panels (use search-tabbed)",
+      "simple inline query-index search (use search)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/search/results"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

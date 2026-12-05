@@ -1,0 +1,137 @@
+/*
+ * Mass General Brigham brand tokens.
+ * Source: massgeneralbrigham.org global CSS (critical.css, globals-deferred.css).
+ */
+
+:root {
+  /* MGB palette (source :root tokens) */
+  --color-deep-blue: #213243;
+  --color-mgb-blue: #003a96;
+  --color-mgb-blue-hover: #144a9e;
+  --color-blue: #004268;
+  --color-blue-hover: #1a5577;
+  --color-dark-teal: #01828e;
+  --color-medium-teal: #b1e4e3;
+  --color-light-teal: #d9f0f2;
+  --color-featured-bg: #ecf7f9;
+  --color-mgb-green: #8bffcd;
+  --color-mgb-green-hover: #00e682;
+  --color-sand: #e7e7e0;
+  --color-neutral: #f3f3ef;
+  --color-gray: #f1f1f1;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-text-dark: #131313;
+  --color-disabled-light: #d4d4d4;
+  --color-disabled-dark: #757575;
+  --color-focus: #1769ff;
+  --color-focus-light: #bfd5fc;
+  --color-urgent: #cd0016;
+  --color-warning: #fade89;
+  --color-success: #008845;
+
+  /* boilerplate color variables mapped to MGB (palette-white) */
+  --background-color: var(--color-white);
+  --light-color: var(--color-light-teal);
+  --dark-color: var(--color-deep-blue);
+  --text-color: var(--color-deep-blue);
+  --text-strong-color: var(--color-deep-blue);
+  --heading-color: var(--color-deep-blue);
+  --link-color: var(--color-mgb-blue);
+  --link-hover-color: var(--color-mgb-blue);
+  --focus-color: var(--color-focus);
+
+  /* button tokens (palette-white) */
+  --button-primary-bg: var(--color-mgb-green);
+  --button-primary-fg: var(--color-deep-blue);
+  --button-primary-stroke: var(--color-deep-blue);
+  --button-primary-hover-bg: var(--color-mgb-green-hover);
+  --button-primary-hover-fg: var(--color-deep-blue);
+  --button-primary-focus-outline: var(--color-focus);
+  --button-secondary-bg: transparent;
+  --button-secondary-fg: var(--color-mgb-blue);
+  --button-secondary-stroke: var(--color-mgb-blue);
+  --button-secondary-hover-bg: var(--color-mgb-blue);
+  --button-secondary-hover-fg: var(--color-white);
+  --button-secondary-focus-outline: var(--color-focus);
+  --button-radius: 2.4em;
+
+  /* fonts */
+  --body-font-family: roboto, roboto-fallback, sans-serif;
+  --heading-font-family: 'Roboto Slab', roboto-slab-fallback, serif;
+  --header-font-family: 'Roboto Condensed', roboto-condensed-fallback, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* body sizes */
+  --body-font-size-l: 22px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
+  --body-line-height: 27px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 48px;
+  --heading-font-size-xl: 36px;
+  --heading-font-size-l: 28px;
+  --heading-font-size-m: 24px;
+  --heading-font-size-s: 22px;
+  --heading-font-size-xs: 20px;
+  --heading-line-height-xxl: 53px;
+  --heading-line-height-xl: 40px;
+  --heading-line-height-l: 34px;
+  --heading-line-height-m: 29px;
+  --heading-line-height-s: 27px;
+  --heading-line-height-xs: 26px;
+  --heading-letter-spacing-xl: -0.031rem;
+
+  /* spacing */
+  --spacing-xxs: 0.375rem;
+  --spacing-xs: 0.5rem;
+  --spacing-s: 1rem;
+  --spacing-m: 1.5rem;
+  --spacing-l: 2.5rem;
+  --spacing-xl: 4rem;
+  --spacing-xxl: 5rem;
+  --section-spacing: var(--spacing-xl);
+
+  /* layout */
+  --max-width: 79rem;
+  --narrow-max-width: 51.5rem;
+  --global-inline-gutter: 1.5625rem;
+  --border-radius: 0.75rem;
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-l: 0.75rem;
+
+  /* nav heights */
+  --nav-height: 60px;
+  --breadcrumbs-height: 34px;
+  --header-height: var(--nav-height);
+}
+
+@media (width >= 900px) {
+  :root {
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 64px;
+    --heading-font-size-xl: 48px;
+    --heading-font-size-l: 36px;
+    --heading-font-size-m: 28px;
+    --heading-font-size-s: 24px;
+    --heading-font-size-xs: 22px;
+    --heading-line-height-xxl: 70px;
+    --heading-line-height-xl: 53px;
+    --heading-line-height-l: 42px;
+    --heading-line-height-m: 34px;
+    --heading-line-height-s: 29px;
+    --heading-line-height-xs: 29px;
+
+    /* spacing: the live site renders 100px between full-width components on desktop */
+    --section-spacing: 6.25rem;
+
+    /* nav heights */
+    --nav-height: 140px;
+  }
+}

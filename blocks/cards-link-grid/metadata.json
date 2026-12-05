@@ -1,0 +1,45 @@
+{
+  "variantName": "cards-link-grid",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/en/search/doctors",
+    "originPage": "Find a Doctor",
+    "sourceSelector": "#main .wayfinding-grid nav ul",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "Patient Resources wayfinding: white outlined link tiles joined into one bordered grid (shared 1px rules, no gaps), each a label link with a trailing chevron",
+    "imagePattern": "none"
+  },
+  "contentPattern": {
+    "structure": "one row per tile; one cell holding the tile label as a link (optional leading image cell, as in base cards). Section heading and intro paragraph are default content above the block.",
+    "buttonCount": 0,
+    "imageCount": 0,
+    "hasDescription": false,
+    "hasCTA": false
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "short wayfinding link grids (3-6 links)",
+      "patient or visitor resource link rows"
+    ],
+    "notSuitableFor": [
+      "cards with images or descriptions (use cards or cards-news)",
+      "filled rounded callout tiles (use cards-callouts)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/search/doctors"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "variantName": "columns-services",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/",
+    "originPage": "Mass General Brigham homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "balanced",
+    "purpose": "intro text with CTA beside a grid of service links",
+    "imagePattern": "none"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: heading + paragraph + CTA | bulleted list of service links",
+    "buttonCount": 1,
+    "imageCount": 0,
+    "hasDescription": true,
+    "hasCTA": true
+  },
+  "options": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "service/specialty directories with an intro",
+      "quick link grids beside explanatory copy"
+    ],
+    "notSuitableFor": [
+      "image + text layouts",
+      "cards with images"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/index"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

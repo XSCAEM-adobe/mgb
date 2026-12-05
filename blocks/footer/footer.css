@@ -1,20 +1,493 @@
+/* Footer — mobile-first base, enhanced at 900px and 1200px */
+
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  --footer-content-max-width: 1264px;
+  --footer-gutters: 50px;
+  --footer-link-hover: #1d3ecf;
+
+  font-family: var(--body-font-family);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer-inner {
+  width: calc(100% - var(--footer-gutters));
+  max-width: var(--footer-content-max-width);
+  margin-inline: auto;
 }
 
-footer .footer p {
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer p {
   margin: 0;
 }
 
+footer img {
+  display: block;
+}
+
+/* ---------- CTA strip (above the footer block) ---------- */
+
+footer .footer-cta {
+  background-color: var(--color-blue);
+}
+
+/* the four CTAs always sit in one row (requested; the source stacks them below
+   1025px): small screens show each icon above its label in four equal columns */
+footer .footer-cta-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding-block: 24px;
+}
+
+footer .footer-cta-list a:any-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-mgb-blue);
+  text-align: center;
+  text-decoration: none;
+}
+
+footer .footer-cta-list a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: none;
+}
+
+footer .footer-cta-media {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+footer .footer-cta-media img {
+  width: auto;
+  height: auto;
+  max-width: 40px;
+  max-height: 40px;
+  object-fit: contain;
+}
+
+/* hidden source-parity chevron (the source hides it at every width) */
+footer .footer-cta-chevron {
+  display: none;
+}
+
+footer .footer-cta-label {
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: var(--font-weight-regular);
+  line-height: 17px;
+  overflow-wrap: normal;
+}
+
+@media (width >= 600px) {
+  footer .footer-cta-list {
+    gap: 24px;
+    padding-block: 32px;
+  }
+
+  footer .footer-cta-media img {
+    max-width: 48px;
+    max-height: 48px;
+  }
+
+  footer .footer-cta-label {
+    font-size: 16px;
+    line-height: 21px;
+  }
+}
+
+/* from 900px: icon beside its label, as on the desktop source */
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-cta-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 40px;
+  }
+
+  footer .footer-cta-list a:any-link {
+    flex-direction: row;
+    gap: 16px;
+    text-align: start;
+  }
+
+  footer .footer-cta-media img {
+    max-width: 54px;
+    max-height: 54px;
+  }
+
+  footer .footer-cta-label {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+/* ---------- main footer block ---------- */
+
+footer .footer {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-dark-teal);
+  color: var(--color-white);
+  padding-block-end: 40px;
+}
+
+/* link band */
+
+footer .footer-links-band {
+  background-color: var(--color-sand);
+  color: var(--color-deep-blue);
+}
+
+footer .footer-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+  padding-block: 40px;
+}
+
+footer .footer-links-left {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* fixed box: 52px logo + 8px descender space (same in standards and quirks mode) */
+footer .footer-brand {
+  padding-block-end: 8px;
+}
+
+footer .footer-brand a:any-link {
+  display: block;
+  width: fit-content;
+}
+
+footer .footer-brand img {
+  width: 100%;
+  max-width: 368px;
+  height: 52px;
+  object-fit: contain;
+}
+
+footer .footer-brand a:any-link,
+footer .footer-social-list a:any-link {
+  color: var(--color-mgb-blue);
+}
+
+footer .footer-brand a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: underline;
+}
+
+footer .footer-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+footer .footer-featured li {
+  font-size: 24px;
+  line-height: 29px;
+}
+
+footer .footer-featured a:any-link,
+footer .footer-group-list a:any-link {
+  color: var(--color-mgb-blue);
+  text-decoration: none;
+}
+
+footer .footer-featured a:hover,
+footer .footer-group-list a:hover {
+  color: var(--color-mgb-blue);
+  text-decoration: underline;
+}
+
+footer .footer-nowrap {
+  white-space: nowrap;
+}
+
+footer .footer-external-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: 8px;
+  margin-block-end: -2.56px;
+}
+
+footer .footer-links-right {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+footer .footer-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+footer .footer-group-title,
+footer .footer-social-title {
+  margin: 0;
+  color: var(--color-deep-blue);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
+}
+
+/* mobile: headings are underlined dividers (lists stay expanded — no accordion on source) */
+footer .footer-group-title {
+  line-height: 27px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-deep-blue);
+  margin-block-end: 24px;
+}
+
+footer .footer-social-title {
+  line-height: 22.5px;
+}
+
+footer .footer-group-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 64px;
+}
+
+footer .footer-group-list li {
+  display: flex;
+}
+
+footer .footer-group-list a:any-link {
+  display: block;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+/* social */
+
+footer .footer-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding-block-start: 24px;
+}
+
+footer .footer-social-list a:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--color-mgb-blue);
+  border-radius: 50%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+footer .footer-social-list a:hover {
+  color: var(--footer-link-hover);
+  text-decoration: none;
+}
+
+/* statement */
+
+footer .footer-statement {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: 40px;
+  overflow: hidden;
+  font-family: var(--heading-font-family);
+  font-size: 48px;
+  font-weight: var(--font-weight-regular);
+  line-height: 53px;
+  letter-spacing: -0.496px;
+}
+
+footer .footer-statement-text {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+footer .footer-keep-together {
+  white-space: normal;
+}
+
+footer .footer-statement-mark {
+  align-self: flex-end;
+}
+
+footer .footer-statement-mark img {
+  width: 50px;
+  height: 109px;
+  object-fit: contain;
+
+  /* emblem artwork uses currentColor; render it white on the teal band */
+  filter: brightness(0) invert(1);
+}
+
+/* legal bar */
+
+footer .footer-legal {
+  padding-block-start: 40px;
+  border-top: 1px solid var(--color-white);
+}
+
+footer .footer-legal .footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+footer .footer-copyright,
+footer .footer-legal-links a:any-link {
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 21px;
+}
+
+footer .footer-copyright {
+  text-align: center;
+}
+
+footer .footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 24px;
+  text-align: center;
+}
+
+footer .footer-legal-links li {
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+footer .footer-legal-links a:any-link,
+footer .footer-legal-links a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+/* ---------- large phone ---------- */
+
+@media (width >= 600px) {
+  footer .footer-keep-together {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- tablet ---------- */
+
+@media (width >= 900px) {
+  footer .footer-links {
+    grid-template-columns: auto 1fr auto;
+    gap: 56px;
+  }
+
+  footer .footer-links-right {
+    grid-column: 3;
+  }
+}
+
+/* ---------- desktop ---------- */
+
+@media (width >= 1200px) {
+  footer .footer-cta-list {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding-block: 56px;
+  }
+
+  footer .footer-cta-list a:any-link {
+    gap: 24px;
+  }
+
+  footer .footer-cta-label {
+    font-size: 22px;
+    line-height: 29px;
+  }
+
+  footer .footer {
+    padding-block-end: 32px;
+  }
+
+  footer .footer-links {
+    padding-block: 80px;
+  }
+
+  footer .footer-links-left {
+    gap: 80px;
+  }
+
+  footer .footer-featured li {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  footer .footer-group-title {
+    padding-block: 0;
+    border-bottom: 0;
+    margin-block-end: 16px;
+  }
+
+  footer .footer-group-list a:any-link {
+    font-size: 22px;
+    line-height: 29px;
+  }
+
+  footer .footer-links-right,
+  footer .footer-groups {
+    gap: 56px;
+  }
+
+  footer .footer-social-list {
+    padding-block-start: 16px;
+  }
+
+  footer .footer-statement {
+    padding-block: 64px 80px;
+    font-size: 64px;
+    line-height: 70px;
+    letter-spacing: 0;
+  }
+
+  footer .footer-statement-mark img {
+    width: 76px;
+  }
+
+  footer .footer-legal {
+    padding-block-start: 32px;
+  }
+
+  footer .footer-legal .footer-inner {
+    flex-flow: row wrap;
+    gap: 20px 24px;
+  }
+
+  footer .footer-copyright {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  footer .footer-legal-links {
+    flex: 1 1 700px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
 }

@@ -1,0 +1,43 @@
+{
+  "variantName": "cards-news",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/",
+    "originPage": "Mass General Brigham homepage",
+    "blockPosition": "bottom"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "balanced",
+    "purpose": "news card slider with prev/next controls",
+    "imagePattern": "thumbnail"
+  },
+  "contentPattern": {
+    "structure": "one row per card: image | date paragraph + heading with link to the story + summary",
+    "buttonCount": 0,
+    "imageCount": 1,
+    "hasDescription": true,
+    "hasCTA": false
+  },
+  "options": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "recent news and stories carousels",
+      "article teaser sliders"
+    ],
+    "notSuitableFor": [
+      "static card grids",
+      "single featured story (use cards-promo)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/index"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

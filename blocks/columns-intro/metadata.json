@@ -1,0 +1,44 @@
+{
+  "variantName": "columns-intro",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/",
+    "originPage": "Mass General Brigham homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "section intro with eyebrow + large heading beside supporting copy",
+    "imagePattern": "none"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: eyebrow paragraph + heading | paragraph + text link",
+    "buttonCount": 0,
+    "imageCount": 0,
+    "hasDescription": true,
+    "hasCTA": true
+  },
+  "options": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "section intros above stats or card grids",
+      "mission statements with a learn-more link"
+    ],
+    "notSuitableFor": [
+      "image layouts",
+      "multi-item lists"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/index",
+      "/en/search/doctors"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

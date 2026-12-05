@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.massgeneralbrigham.org/en/search/results",
+  "path": "en/search/results",
+  "timestamp": "2026-12-04T14:50:48.152Z",
+  "title": "Search Results",
+  "template": "search",
+  "blocks": [
+    "search-tabbed",
+    "search-results"
+  ],
+  "importScript": "eb04d94a5d6c"
+}
