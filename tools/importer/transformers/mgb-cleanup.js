@@ -116,5 +116,42 @@ export default function transform(hookName, element, payload) {
       const path = url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
       if (MIGRATED_PATHS.includes(path)) a.setAttribute('href', `${path}${url.search}${url.hash}`);
     });
+
+    // Adobe Assets images (assets.massgeneralbrigham.org/adobe/assets/urn:...) pick their
+    // format per request: a URL ending in .avif returns JPEG/PNG to clients without AVIF
+    // support. The Document Authoring upload names the file from the URL extension, so an
+    // .avif URL that delivers a JPEG ends up missing ("asset download or upload incomplete").
+    // Use the asset's real file name (its assetname parameter, else .jpg) and drop the
+    // format parameter, so the URL extension always matches the bytes it returns.
+    const doc = element.ownerDocument || (payload && payload.document);
+    const fixAssetUrl = (value) => {
+      let url;
+      try {
+        url = new URL(value);
+      } catch (e) {
+        return value;
+      }
+      if (url.hostname !== 'assets.massgeneralbrigham.org' || !url.pathname.startsWith('/adobe/assets/urn:')) return value;
+      const parts = url.pathname.split('/');
+      const file = parts[parts.length - 1];
+      const assetName = url.searchParams.get('assetname');
+      if (/\.(avif|webp)$/i.test(file)) {
+        parts[parts.length - 1] = assetName && /\.(jpe?g|png|gif)$/i.test(assetName)
+          ? assetName
+          : file.replace(/\.(avif|webp)$/i, '.jpg');
+        url.pathname = parts.join('/');
+      }
+      url.searchParams.delete('format');
+      return url.toString();
+    };
+    element.querySelectorAll('img[src]').forEach((img) => {
+      img.setAttribute('src', fixAssetUrl(img.getAttribute('src')));
+    });
+    // The page metadata image is built later from these meta tags.
+    if (doc) {
+      doc.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"], meta[property="og:image:secure_url"]').forEach((meta) => {
+        if (meta.getAttribute('content')) meta.setAttribute('content', fixAssetUrl(meta.getAttribute('content')));
+      });
+    }
   }
 }

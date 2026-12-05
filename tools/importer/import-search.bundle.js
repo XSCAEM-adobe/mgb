@@ -344,6 +344,33 @@ var CustomImportScript = (() => {
         const path = url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
         if (MIGRATED_PATHS.includes(path)) a.setAttribute("href", `${path}${url.search}${url.hash}`);
       });
+      const doc = element.ownerDocument || payload && payload.document;
+      const fixAssetUrl = (value) => {
+        let url;
+        try {
+          url = new URL(value);
+        } catch (e) {
+          return value;
+        }
+        if (url.hostname !== "assets.massgeneralbrigham.org" || !url.pathname.startsWith("/adobe/assets/urn:")) return value;
+        const parts = url.pathname.split("/");
+        const file = parts[parts.length - 1];
+        const assetName = url.searchParams.get("assetname");
+        if (/\.(avif|webp)$/i.test(file)) {
+          parts[parts.length - 1] = assetName && /\.(jpe?g|png|gif)$/i.test(assetName) ? assetName : file.replace(/\.(avif|webp)$/i, ".jpg");
+          url.pathname = parts.join("/");
+        }
+        url.searchParams.delete("format");
+        return url.toString();
+      };
+      element.querySelectorAll("img[src]").forEach((img) => {
+        img.setAttribute("src", fixAssetUrl(img.getAttribute("src")));
+      });
+      if (doc) {
+        doc.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"], meta[property="og:image:secure_url"]').forEach((meta) => {
+          if (meta.getAttribute("content")) meta.setAttribute("content", fixAssetUrl(meta.getAttribute("content")));
+        });
+      }
     }
   }
 

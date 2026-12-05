@@ -118,7 +118,11 @@
 @media (width >= 900px) {
   .columns-services > div {
     display: grid;
-    grid-template-columns: minmax(343px, 496px) 1fr;
+
+    /* like the source, the link grid keeps its minimum width (2 x 196px + 40px gap)
+       and the text column shrinks instead, up to 496px; otherwise the link grid
+       overflows left over the text on narrow desktops (900-1100px) */
+    grid-template-columns: minmax(0, 496px) minmax(432px, 1fr);
     column-gap: 5rem;
     align-items: start;
   }
