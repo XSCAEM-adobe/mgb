@@ -26,14 +26,18 @@ function parseBody(params) {
   const rawBody = params.__ow_body;
   if (typeof rawBody === 'object' && rawBody !== null) return rawBody;
   if (typeof rawBody !== 'string' || !rawBody) return null;
-  const text = params.__ow_isBase64Encoded
-    ? Buffer.from(rawBody, 'base64').toString('utf8')
-    : rawBody;
-  try {
-    return JSON.parse(text);
-  } catch (error) {
-    return null;
+  // Raw web actions may deliver the body as plain text or base64, with or
+  // without an encoding flag, so try plain JSON first, then base64.
+  const candidates = [rawBody, Buffer.from(rawBody, 'base64').toString('utf8')];
+  if (params.__ow_isBase64Encoded) candidates.reverse();
+  for (const text of candidates) {
+    try {
+      return JSON.parse(text);
+    } catch (error) {
+      // try next candidate
+    }
   }
+  return null;
 }
 
 function jsonResponse(statusCode, body, headers = {}) {
