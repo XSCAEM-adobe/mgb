@@ -16,6 +16,7 @@ import {
   GOALS, goalLabel, byGoal,
 } from './model.js';
 
+const unwrapSheet = (j) => (j && j[':type'] === 'sheet' && j.data?.[0]?.json ? JSON.parse(j.data[0].json) : j);
 const DATA = '/brand-visibility/brand-visibility.json';
 const CHOICES_PATH = 'brand-visibility/focus.json';
 const params = new URLSearchParams(window.location.search);
@@ -595,7 +596,7 @@ async function load() {
     }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
     : fetch(`/${CHOICES_PATH}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [data, saved] = await Promise.all([
-    fetch(DATA, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${DATA} returned ${r.status}`)))),
+    fetch(DATA, { cache: 'no-store' }).then((r) => (r.ok ? r.json().then(unwrapSheet) : Promise.reject(new Error(`${DATA} returned ${r.status}`)))),
     daSaved,
   ]);
   state.data = data;

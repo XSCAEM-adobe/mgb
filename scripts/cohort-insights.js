@@ -227,10 +227,11 @@ let pending;
 // ("homepage, ~15%" → "homepage,~15%"): put it back, leaving thousands (2,800) alone.
 export const insightText = (t) => String(t || '').replace(/,(?=[^\s\d])|(?<=\D),(?=\d)/g, ', ');
 
+const unwrapSheet = (j) => (j && j[':type'] === 'sheet' && j.data?.[0]?.json ? JSON.parse(j.data[0].json) : j);
 export function loadInsightData(rules) {
   if (!pending) {
     const src = rules.insights?.src || `${window.hlx?.codeBasePath || ''}/cohorts/cohorts.json`;
-    pending = fetch(src).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    pending = fetch(src).then((r) => (r.ok ? r.json().then(unwrapSheet) : null)).catch(() => null);
   }
   return pending;
 }

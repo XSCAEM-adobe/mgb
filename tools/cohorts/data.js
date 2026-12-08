@@ -49,10 +49,11 @@ export function projectOf(sdk) {
   return org && site ? `${org}/${site}` : '';
 }
 
+const unwrapSheet = (j) => (j && j[':type'] === 'sheet' && j.data?.[0]?.json ? JSON.parse(j.data[0].json) : j);
 async function published() {
   try {
     const res = await fetch('/cohorts/cohorts.json', { cache: 'no-store' });
-    return res.ok ? await res.json() : null;
+    return res.ok ? unwrapSheet(await res.json()) : null;
   } catch { return null; }
 }
 
