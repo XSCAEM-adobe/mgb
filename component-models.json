@@ -151,6 +151,14 @@
         "component": "text",
         "name": "baseUrl",
         "label": "Content AI Base URL",
+        "value": "https://author-p152653-e1583760.adobeaemcloud.com/adobe/contentAI",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "apiKey",
+        "label": "Content AI API Key",
         "valueType": "string",
         "required": true
       },
@@ -158,14 +166,34 @@
         "component": "text",
         "name": "contentSource",
         "label": "Content Source",
+        "value": "mgb",
         "valueType": "string",
         "required": true
       },
       {
-        "component": "text",
+        "component": "select",
         "name": "contentSourceType",
         "label": "Content Source Type",
+        "value": "ACQUISITION",
         "valueType": "string",
+        "options": [
+          {
+            "name": "AEM Author",
+            "value": "AEM_AUTHOR"
+          },
+          {
+            "name": "AEM Publish",
+            "value": "AEM_PUBLISH"
+          },
+          {
+            "name": "Acquisition",
+            "value": "ACQUISITION"
+          },
+          {
+            "name": "Custom",
+            "value": "CUSTOM"
+          }
+        ],
         "required": true
       },
       {

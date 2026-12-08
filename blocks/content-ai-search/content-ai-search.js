@@ -1,17 +1,8 @@
 import { readBlockConfig } from '../../scripts/aem.js';
 
-const RESULT_FIELDS = [
-  'text',
-  'source',
-  'title',
-  'name',
-  'metadata.url',
-  'metadata.source',
-  'metadata.title',
-  'metadata.description',
-  'metadata.image',
-  'metadata.meta.image',
-];
+const DEFAULT_BASE_URL = 'https://author-p152653-e1583760.adobeaemcloud.com/adobe/contentAI';
+const DEFAULT_CONTENT_SOURCE = 'mgb';
+const DEFAULT_CONTENT_SOURCE_TYPE = 'ACQUISITION';
 const MAX_RESULTS_SIZE = 50;
 let instanceCount = 0;
 
@@ -36,9 +27,10 @@ function readConfig(block) {
   const raw = readBlockConfig(block);
   const resultSize = Number.parseInt(raw['results-size'], 10);
   return {
-    baseUrl: String(raw['base-url'] || '').trim().replace(/\/+$/, ''),
-    contentSource: String(raw['content-source'] || '').trim(),
-    contentSourceType: String(raw['content-source-type'] || '').trim(),
+    baseUrl: String(raw['base-url'] || DEFAULT_BASE_URL).trim().replace(/\/+$/, ''),
+    apiKey: String(raw['api-key'] || '').trim(),
+    contentSource: String(raw['content-source'] || DEFAULT_CONTENT_SOURCE).trim(),
+    contentSourceType: String(raw['content-source-type'] || DEFAULT_CONTENT_SOURCE_TYPE).trim(),
     placeholder: String(raw.placeholder || 'How can we help you?').trim(),
     disclaimer: String(
       raw['disclaimer-text']
@@ -75,10 +67,13 @@ function buildSearchQuery(query) {
   };
 }
 
-async function postJson(url, payload, signal) {
+async function postJson(url, payload, apiKey, signal) {
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Api-Key': apiKey,
+    },
     body: JSON.stringify(payload),
     signal,
   });
@@ -87,26 +82,25 @@ async function postJson(url, payload, signal) {
 }
 
 async function fetchResults(config, query, cursor, signal) {
-  const data = await postJson(`${config.baseUrl}/search`, {
+  const data = await postJson(`${config.baseUrl}/content-sources/search`, {
     contentSource: { name: config.contentSource, type: config.contentSourceType },
     query: buildSearchQuery(query),
     queryOptions: {
-      resultFields: { includes: RESULT_FIELDS },
       pagination: {
         limit: config.resultsSize,
         ...(cursor ? { cursor } : {}),
       },
     },
-  }, signal);
+  }, config.apiKey, signal);
   if (!data || !Array.isArray(data.results)) throw new Error('Invalid Content AI search response');
   return data;
 }
 
 async function fetchAnswer(config, query, signal) {
-  const data = await postJson(`${config.baseUrl}/gensearch`, {
+  const data = await postJson(`${config.baseUrl}/content-sources/gensearch`, {
     contentSource: { name: config.contentSource, type: config.contentSourceType },
     query,
-  }, signal);
+  }, config.apiKey, signal);
   if (!data || typeof data !== 'object' || typeof data.result !== 'string') {
     throw new Error('Invalid Content AI answer response');
   }
@@ -476,7 +470,7 @@ export default function decorate(block) {
   }
 
   function isConfigured() {
-    return !!(config.baseUrl && config.contentSource && config.contentSourceType);
+    return !!(config.baseUrl && config.apiKey && config.contentSource && config.contentSourceType);
   }
 
   function updateUrl(value, push) {
@@ -504,7 +498,7 @@ export default function decorate(block) {
     toolbar.hidden = true;
     if (!isConfigured()) {
       resultsStatus.hidden = true;
-      resultsError.textContent = 'Add a Base URL, Content Source, and Content Source Type to enable search.';
+      resultsError.textContent = 'Add a domain-restricted API Key to enable search.';
       resultsError.hidden = false;
       return;
     }
@@ -537,7 +531,7 @@ export default function decorate(block) {
     answerStatus.hidden = false;
     if (!isConfigured()) {
       answerStatus.hidden = true;
-      answerError.textContent = 'Add a Base URL, Content Source, and Content Source Type to enable AI Mode.';
+      answerError.textContent = 'Add a domain-restricted API Key to enable AI Mode.';
       answerError.hidden = false;
       return;
     }
