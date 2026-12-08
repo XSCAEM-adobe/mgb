@@ -1,0 +1,46 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/en/search/doctors",
+    "originPage": "Find a Doctor",
+    "sourceSelector": "#main .media-content",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "medium",
+    "purpose": "open (no card) media layout: H2 + paragraph + secondary CTA on the left (~70%), illustration on the right (~30%); stacks text-first on mobile",
+    "imagePattern": "illustration"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: cell 1 = heading + paragraph(s) + CTA link | cell 2 = image only. Put the image cell first to show the image on the left.",
+    "buttonCount": 1,
+    "imageCount": 1,
+    "hasDescription": true,
+    "hasCTA": true
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "text + illustration/photo side-by-side sections",
+      "service or program intros with one CTA"
+    ],
+    "notSuitableFor": [
+      "deep-blue inset cards with badges (use columns-feature)",
+      "text-only two-column intros (use columns-intro)",
+      "link lists (use columns-services)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/en/search/doctors"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

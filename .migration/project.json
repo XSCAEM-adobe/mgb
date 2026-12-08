@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "mgb": {
+      "previewOrg": "xscaem-adobe",
+      "previewSite": "mgb",
+      "contentHostUrl": "https://content.da.live/xscaem-adobe/mgb/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

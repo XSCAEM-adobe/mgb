@@ -1,54 +1,127 @@
-/* cards-callouts — horizontal strip of icon + short label items */
-.cards-callouts > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 48px;
+/*
+ * cards-callouts — three equal dark-teal "get care" tiles with a light-teal
+ * two-line label and trailing chevron; overlaps the bottom of the hero.
+ * Source: massgeneralbrigham.org .get-care-callout / .get-care-callout-card
+ */
+.cards-callouts {
+  /* source: overlap-space = section vertical spacing / 2 (64px mobile) */
+  position: relative;
+  z-index: 1;
+  margin-top: -32px;
 }
 
-.cards-callouts > ul > li {
+.cards-callouts ul {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  border: none;
-  background-color: transparent;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-callouts li {
+  display: flex;
+  margin: 0;
+  padding: 0;
 }
 
 .cards-callouts .cards-callouts-card-body {
+  display: flex;
+  flex: 1 1 auto;
   margin: 0;
 }
 
-.cards-callouts .cards-callouts-card-body h2,
-.cards-callouts .cards-callouts-card-body h3 {
+.cards-callouts .cards-callouts-card-body p {
+  display: flex;
+  flex: 1 1 auto;
   margin: 0;
-  font-family: var(--body-font-family);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--body-font-size-m);
-  line-height: 1.4;
-  color: inherit;
 }
 
-.cards-callouts .cards-callouts-card-image {
-  line-height: 0;
-  color: var(--brand-yellow);
-}
-
-/* hide empty image cell (source icons are web-component glyphs, not imgs) */
+/* hide empty image cell (link-only tiles) */
 .cards-callouts .cards-callouts-card-image:empty {
   display: none;
 }
 
-.cards-callouts .cards-callouts-card-image img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
+/* the whole tile is the link (source a.get-care-callout-card) */
+main .cards-callouts a:any-link,
+main .cards-callouts a.button:any-link {
+  box-sizing: border-box;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  padding: var(--spacing-l);
+  background-color: var(--color-dark-teal);
+  color: var(--color-light-teal);
+  font-family: var(--body-font-family);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  font-feature-settings: "liga" 0, "clig" 0;
+  line-height: 29px;
+  letter-spacing: -0.013rem;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+main .cards-callouts a:hover,
+main .cards-callouts a:focus,
+main .cards-callouts a.button:hover,
+main .cards-callouts a.button:focus {
+  background-color: var(--color-mgb-blue);
+  color: var(--color-light-teal);
+  text-decoration: none;
+}
+
+main .cards-callouts a:focus-visible {
+  outline: 1px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+/*
+ * trailing chevron (source inline 17x16 svg, margin-inline-start 0.2em,
+ * vertical-align middle). The word joiner keeps it on the last word's line,
+ * matching the source's nowrap span around the last word + icon.
+ */
+main .cards-callouts a:any-link::after {
+  content: "\2060";
+  display: inline;
+  padding-inline: 0.2em 17px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='16' viewBox='0 0 17 16' fill='none'%3E%3Cpath d='M6.05115 3.33333L10.7178 7.99999L6.05115 12.6667' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center / 17px 16px;
 }
 
 @media (width >= 900px) {
-  .cards-callouts > ul {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
+  .cards-callouts {
+    /* overlap-space = section vertical spacing (100px) / 2 */
+    margin-top: -50px;
   }
+
+  .cards-callouts ul {
+    flex-direction: row;
+    gap: var(--spacing-s);
+  }
+
+  .cards-callouts li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  main .cards-callouts a:any-link,
+  main .cards-callouts a.button:any-link {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: normal;
+  }
+}
+
+/* source: the next section overlaps upward by half the section spacing,
+   so the gap below the tiles is half the usual section spacing */
+main > .section.cards-callouts-container {
+  padding-bottom: calc(var(--section-spacing) / 2);
 }

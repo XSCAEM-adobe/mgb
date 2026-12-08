@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.massgeneralbrigham.org/",
+  "path": "index",
+  "timestamp": "2026-12-05T19:42:37.971Z",
+  "title": "Mass General Brigham | Integrated Health Care System",
+  "template": "home",
+  "blocks": [
+    "hero-banner",
+    "search-tabbed",
+    "cards-callouts",
+    "columns-services",
+    "columns-intro",
+    "cards-bento",
+    "columns-feature",
+    "cards-promo",
+    "cards-news"
+  ],
+  "importScript": "e21f897ae108"
+}

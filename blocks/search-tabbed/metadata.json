@@ -1,0 +1,45 @@
+{
+  "variantName": "search-tabbed",
+  "baseBlock": "search",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/",
+    "originPage": "Mass General Brigham homepage",
+    "blockPosition": "top"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "tabbed site, doctor and location search panel",
+    "imagePattern": "icons"
+  },
+  "contentPattern": {
+    "structure": "one row per tab: tab label | panel heading + list of field labels (italic text in a label adds a \"near me\" button) | link to the results page; optional last single-cell row = submit button label",
+    "buttonCount": 1,
+    "imageCount": 0,
+    "hasDescription": false,
+    "hasCTA": true
+  },
+  "options": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "search panels with multiple search modes (all/doctors/locations)",
+      "find-a-provider or find-a-location entry points"
+    ],
+    "notSuitableFor": [
+      "single plain site search with inline results (use search)",
+      "filter facets on listing pages"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/index",
+      "/en/search/doctors",
+      "/en/search/results"
+    ],
+    "reuseCount": 3,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

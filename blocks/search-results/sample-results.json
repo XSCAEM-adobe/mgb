@@ -1,0 +1,215 @@
+{
+  "total": 35,
+  "results": [
+    {
+      "title": "Cardiology",
+      "url": "https://www.massgeneralbrigham.org/en/services/heart-vascular/cardiology",
+      "category": "Service",
+      "description": "Discover advanced care for all heart-related conditions with leading physicians in our cardiology program. Learn more about routine and complicated procedures today."
+    },
+    {
+      "title": "Pediatric Cardiology",
+      "url": "https://www.massgeneralbrigham.org/en/services/pediatric-cardiology",
+      "category": "Service",
+      "description": "We offer expert pediatric cardiology care for children who have, or are at risk for, heart conditions. See how we diagnose and treat congenital heart disease."
+    },
+    {
+      "title": "The Cardiologist",
+      "url": "https://www.massgeneralbrigham.org/en/treatments/23941/cardiologist",
+      "category": "Treatment",
+      "description": "A cardiologist is a doctor who has had extra training to treat problems of the heart and blood vessels. These include heart attack and heart failure."
+    },
+    {
+      "title": "Mass General Brigham for Children Cardiology Clinic",
+      "url": "https://www.massgeneralbrigham.org/en/locations/holyoke-ma/mass-general-brigham-for-children-cardiology-clinic-loc0000283391",
+      "category": "Location",
+      "description": "Mass General Brigham for Children Cardiology in Holyoke, MA, provides pediatric cardiology services with access to expertise from Massachusetts General Hospital."
+    },
+    {
+      "title": "Mass General Brigham for Children Cardiology Clinic",
+      "url": "https://www.massgeneralbrigham.org/en/locations/foxborough-ma/mass-general-brigham-for-children-cardiology-clinic-loc0000280666",
+      "category": "Location",
+      "description": "Mass General Brigham for Children Cardiology in Foxborough, MA, offers expert pediatric cardiology services for infants, children, and adolescents."
+    },
+    {
+      "title": "Mass General Brigham for Children Cardiology Clinic",
+      "url": "https://www.massgeneralbrigham.org/en/locations/boston-ma/mass-general-brigham-for-children-cardiology-clinic-loc0000280188",
+      "category": "Location",
+      "description": "Mass General Brigham for Children Cardiology provides diagnosis, treatment and long-term, follow-up care for infants, children and adolescents with all types of acquired and congenital ..."
+    },
+    {
+      "title": "Mass General Brigham for Children Cardiology Clinic",
+      "url": "https://www.massgeneralbrigham.org/en/locations/newton-ma/mass-general-brigham-for-children-cardiology-clinic-loc0000280362",
+      "category": "Location",
+      "description": "At Mass General Brigham for Children Cardiology in Newton, MA, we provide comprehensive care for your child’s heart, including inpatient and outpatient consultations as well ..."
+    },
+    {
+      "title": "Mass General Brigham for Children Cardiology Clinic in Portsmouth",
+      "url": "https://www.massgeneralbrigham.org/en/locations/portsmouth-nh/mass-general-brigham-for-children-cardiology-clinic-in-portsmouth-loc0000280680",
+      "category": "Location",
+      "description": "Mass General Brigham for Children Cardiology Clinic at Wentworth-Douglass in Portsmouth, NH, provides specialized care for infants, children, and adolescents with congenital and acquired heart ..."
+    },
+    {
+      "title": "Mass General Brigham Cardiology Clinic at Hyannis | Mass General Brigham",
+      "url": "https://www.massgeneralbrigham.org/en/locations/hyannis-ma/mass-general-brigham-cardiology-clinic-at-hyannis-loc0000294002",
+      "category": "Location",
+      "description": "Mass General Cardiology Clinic at Hyannis, provides heart care with a personalized, team-based approach."
+    },
+    {
+      "title": "Mass General Brigham Cardiology Clinic at Orleans | Mass General Brigham",
+      "url": "https://www.massgeneralbrigham.org/en/locations/orleans-ma/mass-general-brigham-cardiology-clinic-at-orleans-loc0000294000",
+      "category": "Location",
+      "description": "Mass General Cardiology Clinic at Orleans, provides heart care with a personalized, team-based approach."
+    },
+    {
+      "title": "Cancer Care",
+      "url": "https://www.massgeneralbrigham.org/en/services/cancer",
+      "category": "Service",
+      "description": "Comprehensive cancer care from diagnosis through survivorship, with multidisciplinary teams, clinical trials and support services close to home."
+    },
+    {
+      "title": "Primary Care",
+      "url": "https://www.massgeneralbrigham.org/en/services/primary-care",
+      "category": "Service",
+      "description": "Find a primary care doctor for routine checkups, preventive screenings and ongoing management of chronic conditions for adults and children."
+    },
+    {
+      "title": "Heart and Vascular Care",
+      "url": "https://www.massgeneralbrigham.org/en/services/heart-vascular",
+      "category": "Service",
+      "description": "Our heart and vascular specialists diagnose and treat the full range of heart, blood vessel and circulation conditions."
+    },
+    {
+      "title": "Breast Cancer",
+      "url": "https://www.massgeneralbrigham.org/en/conditions/breast-cancer",
+      "category": "Condition",
+      "description": "Learn about breast cancer symptoms, risk factors, screening and the treatment options available at Mass General Brigham."
+    },
+    {
+      "title": "Heart Failure",
+      "url": "https://www.massgeneralbrigham.org/en/conditions/heart-failure",
+      "category": "Condition",
+      "description": "Heart failure happens when the heart cannot pump enough blood to meet the body's needs. Learn about causes, symptoms and care."
+    },
+    {
+      "title": "Atrial Fibrillation (AFib)",
+      "url": "https://www.massgeneralbrigham.org/en/conditions/atrial-fibrillation",
+      "category": "Condition",
+      "description": "Atrial fibrillation is an irregular, often rapid heart rhythm that can raise the risk of stroke and heart failure."
+    },
+    {
+      "title": "Lung Cancer",
+      "url": "https://www.massgeneralbrigham.org/en/conditions/lung-cancer",
+      "category": "Condition",
+      "description": "Lung cancer care including screening for people at high risk, minimally invasive surgery, radiation and targeted therapies."
+    },
+    {
+      "title": "Chemotherapy",
+      "url": "https://www.massgeneralbrigham.org/en/treatments/chemotherapy",
+      "category": "Treatment",
+      "description": "Chemotherapy uses medicines to destroy cancer cells or slow their growth. Learn what to expect before, during and after treatment."
+    },
+    {
+      "title": "Cardiac Catheterization",
+      "url": "https://www.massgeneralbrigham.org/en/treatments/cardiac-catheterization",
+      "category": "Treatment",
+      "description": "A cardiac catheterization lets doctors look inside the heart and blood vessels to diagnose and treat heart conditions."
+    },
+    {
+      "title": "Annual Physical Exam",
+      "url": "https://www.massgeneralbrigham.org/en/treatments/annual-physical-exam",
+      "category": "Treatment",
+      "description": "An annual physical with your primary care doctor helps catch health problems early and keeps your preventive care up to date."
+    },
+    {
+      "title": "Alex Rivera, MD (sample)",
+      "url": "https://www.massgeneralbrigham.org/en/doctors/sample-alex-rivera",
+      "category": "Provider",
+      "description": "Sample provider profile: cardiology. Accepting new patients for heart rhythm and general cardiology care."
+    },
+    {
+      "title": "Priya Shah, MD (sample)",
+      "url": "https://www.massgeneralbrigham.org/en/doctors/sample-priya-shah",
+      "category": "Provider",
+      "description": "Sample provider profile: medical oncology. Cares for patients with breast and lung cancer."
+    },
+    {
+      "title": "Jordan Lee, MD (sample)",
+      "url": "https://www.massgeneralbrigham.org/en/doctors/sample-jordan-lee",
+      "category": "Provider",
+      "description": "Sample provider profile: internal medicine and primary care doctor for adults."
+    },
+    {
+      "title": "Morgan Chen, DO (sample)",
+      "url": "https://www.massgeneralbrigham.org/en/doctors/sample-morgan-chen",
+      "category": "Provider",
+      "description": "Sample provider profile: pediatrics and primary care doctor for children and adolescents."
+    },
+    {
+      "title": "Mass General Brigham Cancer Institute",
+      "url": "https://www.massgeneralbrigham.org/en/locations/boston-ma/cancer-institute-sample",
+      "category": "Location",
+      "description": "Outpatient cancer center offering infusion, radiation oncology and survivorship programs in Boston, MA."
+    },
+    {
+      "title": "Mass General Brigham Primary Care Clinic",
+      "url": "https://www.massgeneralbrigham.org/en/locations/waltham-ma/primary-care-clinic-sample",
+      "category": "Location",
+      "description": "Primary care practice in Waltham, MA, with same-week appointments for new and established patients."
+    },
+    {
+      "title": "Heart Center at Mass General Brigham Salem",
+      "url": "https://www.massgeneralbrigham.org/en/locations/salem-ma/heart-center-sample",
+      "category": "Location",
+      "description": "Cardiology and vascular services including echocardiography, stress testing and cardiac rehabilitation."
+    },
+    {
+      "title": "5 Ways to Keep Your Heart Healthy",
+      "url": "https://www.massgeneralbrigham.org/en/about/newsroom/articles/keep-your-heart-healthy",
+      "category": "Health And Wellness",
+      "description": "Simple daily habits like walking, eating more plants and sleeping well can lower your risk of heart disease."
+    },
+    {
+      "title": "Cancer Screening: What You Need to Know",
+      "url": "https://www.massgeneralbrigham.org/en/about/newsroom/articles/cancer-screening-guide",
+      "category": "Health And Wellness",
+      "description": "Which cancer screenings you need and when depends on your age, sex and family history. Talk with your primary care doctor."
+    },
+    {
+      "title": "Why Everyone Needs a Primary Care Doctor",
+      "url": "https://www.massgeneralbrigham.org/en/about/newsroom/articles/why-primary-care",
+      "category": "Health And Wellness",
+      "description": "A primary care doctor coordinates your care, keeps track of your health over time and helps you find the right specialists."
+    },
+    {
+      "title": "A Second Chance After Heart Surgery",
+      "url": "https://www.massgeneralbrigham.org/en/about/newsroom/patient-stories/heart-surgery-recovery",
+      "category": "Health Wellness",
+      "description": "A patient story: after a sudden diagnosis, a heart surgery team and cardiac rehabilitation helped one runner get back on the trail."
+    },
+    {
+      "title": "Beating Breast Cancer With a Team Behind Her",
+      "url": "https://www.massgeneralbrigham.org/en/about/newsroom/patient-stories/breast-cancer-team",
+      "category": "Health Wellness",
+      "description": "A patient story about treatment for breast cancer, support from her care team and life after chemotherapy."
+    },
+    {
+      "title": "New Patient Registration",
+      "url": "https://www.massgeneralbrigham.org/en/patients-visitors/resources/becoming-patient",
+      "category": "General",
+      "description": "Becoming a patient at Mass General Brigham: how to register, find a doctor and prepare for your first visit."
+    },
+    {
+      "title": "Billing and Insurance",
+      "url": "https://www.massgeneralbrigham.org/en/patients-visitors/billing-insurance",
+      "category": "General",
+      "description": "Pay your bill, understand your statement, find accepted insurance plans and get help with financial assistance."
+    },
+    {
+      "title": "Request an Appointment",
+      "url": "https://www.massgeneralbrigham.org/en/patients-visitors/request-appointment",
+      "category": "General",
+      "description": "Request an appointment with a doctor, specialist or primary care provider online or by phone."
+    }
+  ]
+}

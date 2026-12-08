@@ -1,0 +1,155 @@
+/*
+ * columns-services
+ * Source: .services-specialties-care (massgeneralbrigham.org home page).
+ * Left cell: heading, description, primary CTA. Right cell: grid of service links.
+ * Mobile is the base; the CTA moves below the link list (source order: 1 text, 2 list, 3 CTA).
+ */
+
+.columns-services {
+  color: var(--color-deep-blue);
+  font-family: var(--body-font-family);
+}
+
+/* row: mobile stacks text, links, CTA */
+.columns-services > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+
+.columns-services > div > div {
+  min-width: 0;
+}
+
+/* text cell: children join the row flow on mobile so the CTA can follow the list */
+.columns-services .columns-services-text {
+  display: contents;
+}
+
+.columns-services .columns-services-text > * {
+  order: 1;
+}
+
+.columns-services .columns-services-text > :has(a.button) {
+  order: 3;
+  margin-top: var(--spacing-m);
+}
+
+.columns-services .columns-services-links {
+  order: 2;
+  margin-top: var(--spacing-m);
+}
+
+.columns-services h2 {
+  margin: 0;
+  color: var(--color-deep-blue);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--heading-letter-spacing-xl);
+}
+
+.columns-services p {
+  margin: 0;
+  color: var(--color-deep-blue);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
+}
+
+/* link list */
+.columns-services .columns-services-link-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-flow: row;
+  justify-content: flex-start;
+  column-gap: var(--spacing-l);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-services .columns-services-link-list li {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-height: 80px;
+  padding-block: var(--spacing-m);
+  border-top: 0.5px solid var(--color-deep-blue);
+  color: var(--color-mgb-blue);
+  font-family: var(--body-font-family);
+  font-size: 24px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.812rem;
+  letter-spacing: -0.013rem;
+}
+
+.columns-services .columns-services-link-list a:any-link {
+  display: inline;
+  color: inherit;
+  text-decoration: none;
+  word-break: normal;
+}
+
+.columns-services .columns-services-link-list a:hover,
+.columns-services .columns-services-link-list a:focus {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* chevron: word joiner keeps it on the same line as the last word */
+.columns-services .columns-services-link-list a::after {
+  content: '\2060';
+  margin-inline-start: 0.25rem;
+  padding-inline-end: 17px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='16' viewBox='0 0 17 16' fill='none'%3E%3Cpath d='M6.05115 3.33333L10.7178 7.99999L6.05115 12.6667' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0 bottom 0.375rem / 17px 16px;
+}
+
+@media (width >= 600px) {
+  .columns-services .columns-services-link-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .columns-services > div {
+    display: grid;
+
+    /* like the source, the link grid keeps its minimum width (2 x 196px + 40px gap)
+       and the text column shrinks instead, up to 496px; otherwise the link grid
+       overflows left over the text on narrow desktops (900-1100px) */
+    grid-template-columns: minmax(0, 496px) minmax(432px, 1fr);
+    column-gap: 5rem;
+    align-items: start;
+  }
+
+  .columns-services .columns-services-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+  }
+
+  .columns-services .columns-services-links {
+    margin-top: 0;
+  }
+
+  .columns-services .columns-services-link-list {
+    grid-template-columns: repeat(2, minmax(196px, 292px));
+    justify-content: flex-end;
+  }
+
+  .columns-services .columns-services-link-list li {
+    min-height: 7.25rem;
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: 0;
+  }
+
+  .columns-services .columns-services-link-list li:nth-child(2n + 1) {
+    padding-inline-end: 2rem;
+  }
+}

@@ -1,0 +1,109 @@
+/*
+ * columns-media: open (no card) text | image media layout.
+ * Source: .media-content.media-right.thirty-percent-media (massgeneralbrigham.org).
+ * Mobile: stacked, image above text (source column-reverse).
+ * Desktop (>= 900px): text fills, image fixed 23rem, 5.75rem gap, top aligned.
+ */
+.columns-media .columns-media-row {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 24px;
+}
+
+/* image authored first: keep the image on top on mobile */
+.columns-media .columns-media-row.columns-media-image-first {
+  flex-direction: column;
+}
+
+.columns-media .columns-media-text-col,
+.columns-media .columns-media-img-col {
+  min-width: 0;
+}
+
+/* text column */
+.columns-media .columns-media-text-col h2,
+.columns-media .columns-media-text-col h3,
+.columns-media .columns-media-text-col h4 {
+  margin: 0 0 16px;
+}
+
+.columns-media .columns-media-text-col p,
+.columns-media .columns-media-img-col p {
+  margin: 0;
+}
+
+.columns-media .columns-media-text-col p:not(.button-container) {
+  font-size: var(--body-font-size-l);
+  font-weight: var(--font-weight-regular);
+  line-height: 28.992px;
+  letter-spacing: normal;
+}
+
+/* CTA: source .cta-wrapper sits 40px below the copy */
+.columns-media .columns-media-text-col .button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.columns-media .columns-media-text-col .button-container em,
+.columns-media .columns-media-text-col .button-container strong {
+  display: contents;
+}
+
+/* source cta.css: full-width CTA at <= 600px */
+main .columns-media a.button:any-link {
+  width: 100%;
+}
+
+/* image column */
+.columns-media .columns-media-img-col {
+  width: 100%;
+  max-width: 31rem;
+  align-self: center;
+}
+
+.columns-media .columns-media-img-col picture,
+.columns-media .columns-media-img-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-l);
+}
+
+@media (width > 600px) {
+  main .columns-media a.button:any-link {
+    width: auto;
+  }
+}
+
+@media (width >= 900px) {
+  .columns-media .columns-media-row,
+  .columns-media .columns-media-row.columns-media-image-first {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5.75rem;
+  }
+
+  .columns-media .columns-media-text-col {
+    flex: 1 1 0;
+  }
+
+  .columns-media .columns-media-text-col h2,
+  .columns-media .columns-media-text-col h3,
+  .columns-media .columns-media-text-col h4 {
+    margin-bottom: 36px;
+  }
+
+  .columns-media .columns-media-img-col {
+    flex: 0 0 23rem;
+    width: 23rem;
+    max-width: none;
+    align-self: auto;
+  }
+
+  .columns-media.columns-media-1-cols .columns-media-text-col {
+    flex: 1 1 100%;
+  }
+}

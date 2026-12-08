@@ -1,0 +1,43 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "version": "1.0.0",
+  "created": "2026-12-04T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.massgeneralbrigham.org/",
+    "originPage": "Mass General Brigham homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "balanced",
+    "purpose": "inset banner with badge image and text",
+    "imagePattern": "badge"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: badge/image | heading + paragraph + CTA",
+    "buttonCount": 1,
+    "imageCount": 1,
+    "hasDescription": true,
+    "hasCTA": true
+  },
+  "options": [],
+  "reuseGuidance": {
+    "suitableFor": [
+      "award/ranking banners",
+      "feature callouts with a logo or badge"
+    ],
+    "notSuitableFor": [
+      "full-bleed hero banners",
+      "repeating cards"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/index"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-04T00:00:00.000Z"
+  }
+}

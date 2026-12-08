@@ -8,3 +8,4 @@ test/*
 ue/models/*
 /brand-visibility/*
 /cohorts/*
+catalog/

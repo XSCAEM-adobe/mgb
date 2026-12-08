@@ -1,0 +1,191 @@
+/*
+ * columns-intro: source .callout (massgeneralbrigham.org homepage).
+ * Left cell: eyebrow + large slab heading. Right cell: lead paragraph +
+ * tertiary text CTA with trailing chevron.
+ */
+
+/* mobile: single column, no inline padding */
+.columns-intro > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  column-gap: 80px;
+  color: var(--text-color);
+}
+
+.columns-intro > div > div {
+  min-width: 0;
+}
+
+/* eyebrow */
+.columns-intro .columns-intro-heading p {
+  margin: 0 0 var(--spacing-m);
+  padding: 0;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--body-line-height);
+}
+
+/* heading */
+.columns-intro h2,
+.columns-intro h3,
+.columns-intro h4 {
+  margin: 0 0 var(--spacing-s);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--heading-letter-spacing-xl);
+  color: var(--heading-color);
+}
+
+/* lead paragraph */
+.columns-intro .columns-intro-body p:not(.button-container) {
+  margin: 0 0 var(--spacing-l);
+  padding: 0;
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: var(--font-weight-regular);
+  line-height: 28px;
+  letter-spacing: 0;
+}
+
+/* CTA container: full width on small screens (source .cta-wrapper.cluster) */
+.columns-intro .columns-intro-body p.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* tertiary CTA: text link, underline revealed on hover */
+main .columns-intro a.button:not(.primary, .secondary):any-link,
+main .columns-intro .columns-intro-body a:not(.primary, .secondary):any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 43.2px;
+  background-color: transparent;
+  color: var(--color-mgb-blue);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  line-height: 22.5px;
+  text-align: center;
+  text-decoration: underline 1px transparent;
+  text-decoration-skip-ink: all;
+  text-underline-offset: 0.375em;
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, text-decoration 0.2s;
+}
+
+main .columns-intro a.button:not(.primary, .secondary):hover,
+main .columns-intro a.button:not(.primary, .secondary):focus,
+main .columns-intro .columns-intro-body a:not(.primary, .secondary):hover,
+main .columns-intro .columns-intro-body a:not(.primary, .secondary):focus {
+  background-color: transparent;
+  color: var(--color-mgb-blue);
+  text-decoration-color: currentcolor;
+}
+
+main .columns-intro a.button:not(.primary, .secondary):focus-visible,
+main .columns-intro .columns-intro-body a:not(.primary, .secondary):focus-visible {
+  outline: 1px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+/* trailing chevron (source span.icon-internal-arrow, 24x24) */
+main .columns-intro .columns-intro-body a:not(.primary, .secondary):any-link::after {
+  content: "";
+  flex: 0 0 auto;
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='16' viewBox='0 0 17 16' fill='none'%3E%3Cpath d='M6.05115 3.33333L10.7178 7.99999L6.05115 12.6667' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+@media (width > 600px) {
+  main .columns-intro a.button:not(.primary, .secondary):any-link,
+  main .columns-intro .columns-intro-body a:not(.primary, .secondary):any-link {
+    width: auto;
+  }
+}
+
+@media (width >= 900px) {
+  .columns-intro > div {
+    grid-template-columns: 1fr 1fr;
+    padding-inline: 80px;
+  }
+
+  .columns-intro .columns-intro-heading p {
+    margin-bottom: var(--spacing-l);
+  }
+
+  .columns-intro .columns-intro-body {
+    border-top: 1px solid var(--color-deep-blue);
+  }
+
+  .columns-intro .columns-intro-body p:not(.button-container) {
+    padding-top: var(--spacing-l);
+    font-size: var(--body-font-size-l);
+    line-height: 29px;
+  }
+}
+
+/* primary/secondary pill CTAs (e.g. Patient Gateway "Sign in" / "Enroll") keep the
+   global button look; like the source they span the column on small screens */
+main .columns-intro .columns-intro-body a.button:is(.primary, .secondary):any-link {
+  box-sizing: border-box;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (width > 600px) {
+  main .columns-intro .columns-intro-body a.button:is(.primary, .secondary):any-link {
+    width: auto;
+  }
+}
+
+/* the bold/italic wrapper is the flex item, so it carries the full width on small screens */
+.columns-intro .columns-intro-body p.button-container > :is(strong, em) {
+  flex: 1 1 100%;
+}
+
+.columns-intro .columns-intro-body p.button-container + p.button-container {
+  margin-top: 12px;
+}
+
+@media (width > 600px) {
+  .columns-intro .columns-intro-body p.button-container > :is(strong, em) {
+    flex: 0 0 auto;
+  }
+
+  /* consecutive CTAs share a row, 12px apart (source .cta-wrapper.cluster) */
+  .columns-intro .columns-intro-body p.button-container:has(+ p.button-container),
+  .columns-intro .columns-intro-body p.button-container + p.button-container {
+    display: inline-flex;
+    vertical-align: top;
+  }
+
+  .columns-intro .columns-intro-body p.button-container:has(+ p.button-container) {
+    margin-right: 12px;
+  }
+
+  .columns-intro .columns-intro-body p.button-container + p.button-container {
+    margin-top: 0;
+  }
+}

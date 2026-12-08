@@ -1,0 +1,178 @@
+/*
+ * columns-feature: source .featured-banner.media-left.palette-deep-blue
+ * (massgeneralbrigham.org homepage). Deep-blue inset card: badge image cell
+ * beside a text cell (heading, paragraph, tertiary CTA with chevron).
+ */
+
+/*
+ * The source card sits on a white (palette-white) section. The migrated
+ * section carries style "dark" (deep blue), so the card would blend into it.
+ * When the section holds only this block, drop the section fill so the block
+ * itself is the deep-blue card, and restore the top spacing of a following
+ * (or preceding) dark section that the global "dark + dark" rule zeroes.
+ */
+main > .section.dark.columns-feature-container:not(:has(.default-content-wrapper)) {
+  background-color: transparent;
+}
+
+main > .section.dark.columns-feature-container:not(:has(.default-content-wrapper)) + .section.dark,
+main > .section.dark + .section.dark.columns-feature-container:not(:has(.default-content-wrapper)) {
+  padding-top: var(--section-spacing);
+}
+
+/* card (palette-deep-blue tokens scoped to the block) */
+.columns-feature {
+  --text-color: var(--color-white);
+  --heading-color: var(--color-white);
+  --link-color: var(--color-light-teal);
+  --link-hover-color: var(--color-white);
+  --focus-color: var(--color-focus-light);
+
+  box-sizing: border-box;
+  min-height: 160px;
+  padding: 40px 24px 50px;
+  border-radius: var(--border-radius);
+  background-color: var(--color-blue);
+  color: var(--text-color);
+}
+
+/* row: stacked on mobile */
+.columns-feature > div {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.columns-feature > div > div {
+  min-width: 0;
+}
+
+/* badge image (source img: max 264px, radius 12px) */
+.columns-feature .columns-feature-img-col {
+  align-self: center;
+  line-height: 0;
+}
+
+.columns-feature .columns-feature-img-col img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(264px, 100%);
+  max-height: 264px;
+  border-radius: var(--border-radius);
+}
+
+/* heading */
+.columns-feature h2 {
+  margin: 0 0 var(--spacing-s);
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: normal;
+}
+
+/* paragraph */
+.columns-feature p {
+  margin: 0 0 var(--spacing-m);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+/* CTA wrapper (source .cta-wrapper.cluster) */
+.columns-feature p.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+/* tertiary CTA: light-teal text link, underline revealed on hover */
+main .columns-feature a.button:any-link,
+main .columns-feature .columns-feature-text-col a:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 24px 12px 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--link-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  line-height: 22.5px;
+  text-align: center;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.375em;
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, text-decoration 0.2s;
+}
+
+main .columns-feature a.button:hover,
+main .columns-feature a.button:focus,
+main .columns-feature .columns-feature-text-col a:hover,
+main .columns-feature .columns-feature-text-col a:focus {
+  background-color: transparent;
+  color: var(--link-hover-color);
+  text-decoration-color: currentcolor;
+}
+
+main .columns-feature .columns-feature-text-col a:focus-visible {
+  outline: 1px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+/* trailing chevron (source span.icon-internal-arrow, 24x24) */
+main .columns-feature .columns-feature-text-col a:any-link::after {
+  content: "";
+  flex: 0 0 auto;
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='16' viewBox='0 0 17 16' fill='none'%3E%3Cpath d='M6.05115 3.33333L10.7178 7.99999L6.05115 12.6667' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+@media (width > 600px) {
+  main .columns-feature a.button:any-link,
+  main .columns-feature .columns-feature-text-col a:any-link {
+    display: inline-flex;
+    width: auto;
+  }
+}
+
+@media (width >= 900px) {
+  .columns-feature {
+    padding: 40px;
+  }
+
+  .columns-feature > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .columns-feature > div > .columns-feature-img-col {
+    flex: 0 1 auto;
+  }
+
+  .columns-feature > div > .columns-feature-text-col {
+    flex: 1 1 0%;
+  }
+
+  .columns-feature p {
+    margin-bottom: var(--spacing-l);
+  }
+}

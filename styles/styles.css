@@ -1,3 +1,5 @@
+@import url('brand.css');
+
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -10,66 +12,32 @@
  * governing permissions and limitations under the License.
  */
 
-:root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
-
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
-
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
-
-  /* nav heights */
-  --nav-height: 64px;
-  --breadcrumbs-height: 34px;
-  --header-height: var(--nav-height);
-}
-
-/* fallback fonts */
+/* fallback fonts (metrics from source site) */
 @font-face {
   font-family: roboto-condensed-fallback;
   size-adjust: 88.82%;
+  ascent-override: 104.95%;
+  descent-override: 27.48%;
+  line-gap-override: 0%;
   src: local('Arial');
 }
 
 @font-face {
   font-family: roboto-fallback;
   size-adjust: 99.529%;
+  ascent-override: 92.773%;
+  descent-override: 24.404%;
+  line-gap-override: 0%;
   src: local('Arial');
 }
 
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
+@font-face {
+  font-family: roboto-slab-fallback;
+  size-adjust: 111.84%;
+  ascent-override: 95.95%;
+  descent-override: 25.71%;
+  line-gap-override: 0%;
+  src: local('Georgia'), local('Times New Roman');
 }
 
 body {
@@ -79,7 +47,7 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: var(--body-line-height);
 }
 
 body.appear {
@@ -106,35 +74,73 @@ footer .footer[data-block-status="loaded"] {
   }
 }
 
+/* headings */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  color: var(--heading-color);
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
   scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  line-height: var(--heading-line-height-xxl);
+}
 
+h2 {
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--heading-letter-spacing-xl);
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+}
+
+h4 {
+  font-size: var(--heading-font-size-m);
+  line-height: var(--heading-line-height-m);
+}
+
+h5,
+h6 {
+  font-family: var(--body-font-family);
+  font-weight: var(--font-weight-medium);
+}
+
+h5 {
+  font-size: var(--heading-font-size-s);
+  line-height: var(--heading-line-height-s);
+}
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+  line-height: var(--heading-line-height-xs);
+}
+
+/* body copy */
 p,
 dl,
 ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+p {
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
 }
 
 code,
@@ -173,48 +179,147 @@ a:hover {
   text-decoration: underline;
 }
 
+a:focus-visible {
+  outline: 1px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+/* inline links in default content (source a.inline-link) */
+main .default-content-wrapper a:any-link:not(.button) {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.218em;
+  text-underline-position: from-font;
+}
+
+main .default-content-wrapper a:not(.button):hover {
+  text-decoration: none;
+}
+
 /* buttons */
-a.button:any-link,
 button {
   box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
   margin: 12px 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: 1px solid var(--button-primary-stroke);
+  border-radius: var(--button-radius);
+  padding: 0.75rem 1.5rem;
   font-family: var(--body-font-family);
   font-style: normal;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-color);
-  color: var(--background-color);
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-fg);
   cursor: pointer;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-a.button:hover,
-a.button:focus,
 button:hover,
 button:focus {
-  background-color: var(--link-hover-color);
+  background-color: var(--button-primary-hover-bg);
   cursor: pointer;
 }
 
 button:disabled,
 button:disabled:hover {
-  background-color: var(--light-color);
+  border-color: var(--color-disabled-dark);
+  background-color: var(--color-disabled-light);
+  color: var(--color-disabled-dark);
   cursor: unset;
 }
 
-a.button.secondary,
 button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
+  border-color: var(--button-secondary-stroke);
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-fg);
+}
+
+/* EDS button reset: a lone link renders as a plain text link */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+main a.button:hover {
+  text-decoration: none;
+}
+
+/* primary (bold link): source .cta-button.primary green pill */
+main a.button.primary:any-link,
+main a.button.secondary:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xxs);
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--button-primary-stroke);
+  border-radius: var(--button-radius);
+  padding: 0.75rem 1.5rem;
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-fg);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+main a.button.primary:hover {
+  background-color: var(--button-primary-hover-bg);
+  border-color: var(--button-primary-stroke);
+  color: var(--button-primary-hover-fg);
+  text-decoration: none;
+}
+
+main a.button.primary:active {
+  background-color: var(--button-primary-bg);
+}
+
+main a.button.primary:focus-visible {
+  outline: 1px solid var(--button-primary-focus-outline);
+  outline-offset: 1px;
+}
+
+/* secondary (italic link): source .cta-button.secondary outline pill */
+main a.button.secondary:any-link {
+  border-color: var(--button-secondary-stroke);
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-fg);
+}
+
+main a.button.secondary:hover {
+  border-color: var(--button-secondary-hover-bg);
+  background-color: var(--button-secondary-hover-bg);
+  color: var(--button-secondary-hover-fg);
+  text-decoration: none;
+}
+
+main a.button.secondary:focus-visible {
+  outline: 1px solid var(--button-secondary-focus-outline);
+  outline-offset: 1px;
 }
 
 main img {
@@ -236,29 +341,166 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding-block: var(--section-spacing);
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: auto;
-  padding: 0 24px;
+  padding: 0 var(--global-inline-gutter);
 }
 
 main > .section:first-of-type {
-  margin-top: 0;
+  padding-top: 0;
+}
+
+main .default-content-wrapper > :last-child {
+  margin-bottom: 0;
+}
+
+/* a heading (default content) introducing the block below it */
+main > .section > .default-content-wrapper + div {
+  margin-top: var(--spacing-l);
+}
+
+/* "Recent news" heading row sits right above the news slider controls */
+main > .section > .default-content-wrapper + .cards-news-wrapper {
+  margin-top: var(--spacing-s, 1rem);
 }
 
 @media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+  main > .section > .default-content-wrapper + div {
+    margin-top: var(--spacing-xxl);
   }
+
+  main > .section > .default-content-wrapper + .cards-news-wrapper {
+    margin-top: var(--spacing-s, 1rem);
+  }
+}
+
+/* components stacked in one section: source spacing between components */
+main > .section > div:not(.default-content-wrapper) + div:not(.search-tabbed-wrapper) {
+  margin-top: var(--section-spacing);
 }
 
 /* section metadata */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
+  --background-color: var(--color-featured-bg);
+
+  background-color: var(--background-color);
+}
+
+/* source palette-light-teal */
+main .section.light-teal {
+  --background-color: var(--color-light-teal);
+
+  background-color: var(--background-color);
+}
+
+/* source palette-deep-blue */
+main .section.dark {
+  --background-color: var(--color-blue);
+  --text-color: var(--color-white);
+  --text-strong-color: var(--color-white);
+  --heading-color: var(--color-white);
+  --link-color: var(--color-light-teal);
+  --link-hover-color: var(--color-light-teal);
+  --light-color: var(--color-blue-hover);
+  --focus-color: var(--color-focus-light);
+  --button-primary-focus-outline: var(--color-focus-light);
+  --button-secondary-fg: var(--color-light-teal);
+  --button-secondary-stroke: var(--color-light-teal);
+  --button-secondary-hover-bg: var(--color-medium-teal);
+  --button-secondary-hover-fg: var(--color-mgb-blue);
+  --button-secondary-focus-outline: var(--color-focus-light);
+
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* adjacent sections with the same background share their spacing (source behavior) */
+main > .section:not(.light-teal, .dark, .light, .highlight) + .section:not(.light-teal, .dark, .light, .highlight),
+main > .section.light-teal + .section.light-teal,
+main > .section.dark + .section.dark {
+  padding-top: 0;
+}
+
+/* page title band: a dark first section holding only the page heading
+   (source .search-hero-section: section spacing on top, 10px less below) */
+main > .section.dark:first-of-type:not(:has(.block)) {
+  padding-top: var(--section-spacing);
+  padding-bottom: calc(var(--section-spacing) - 10px);
+}
+
+main > .section.dark:first-of-type:not(:has(.block)) h1 {
+  max-width: 55rem;
   margin: 0;
-  padding: 40px 0;
+  padding-inline-end: 4rem;
+  font-size: clamp(3rem, 2.5909rem + 1.8182vw, 4rem);
+  line-height: 1.0938;
+  text-wrap: balance;
+}
+
+/* the search panel overlaps the title band above it (source .is-overlapping:
+   the inner content is pulled up by 1.5x the section spacing) */
+main > .section.dark:first-of-type + .section.search-tabbed-container > .search-tabbed-wrapper {
+  margin-top: calc(-1.5 * var(--section-spacing));
+}
+
+/* centered sections (source brand statement and wayfinding intro) */
+main .section.centered .default-content-wrapper {
+  text-align: center;
+}
+
+main .section.centered .default-content-wrapper h2 {
+  margin-bottom: 0;
+}
+
+main .section.centered .default-content-wrapper p {
+  max-width: 750px;
+  margin: 16px auto 0;
+  line-height: 28.8px;
+}
+
+/* a statement section (only default content): larger lead text and a text-style CTA */
+main .section.centered > .default-content-wrapper:only-child h2 {
+  margin-bottom: 32px;
+}
+
+main .section.centered > .default-content-wrapper:only-child p {
+  max-width: var(--narrow-max-width);
+  margin: 0 auto 20px;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+main .section.centered > .default-content-wrapper:only-child p.button-container {
+  margin: 0;
+}
+
+/* source tertiary CTA: text link with pill padding, underlined until hover */
+main .section.centered a.button:any-link:not(.primary, .secondary) {
+  display: inline-flex;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 43.2px;
+  color: var(--link-color);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22.5px;
+  text-decoration: underline;
+}
+
+main .section.centered a.button:not(.primary, .secondary):hover {
+  text-decoration: none;
+}
+
+@media (width < 900px) {
+  main .section.centered > .default-content-wrapper:only-child p {
+    line-height: 27px;
+  }
 }
