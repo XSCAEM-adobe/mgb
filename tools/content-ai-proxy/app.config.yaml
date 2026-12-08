@@ -1,0 +1,24 @@
+application:
+  runtimeManifest:
+    packages:
+      content-ai:
+        license: Apache-2.0
+        inputs:
+          CONTENT_AI_API_KEY: $CONTENT_AI_API_KEY
+          CONTENT_AI_BASE_URL: $CONTENT_AI_BASE_URL
+          CONTENT_AI_SOURCE_NAME: $CONTENT_AI_SOURCE_NAME
+          CONTENT_AI_SOURCE_TYPE: $CONTENT_AI_SOURCE_TYPE
+          ALLOWED_ORIGINS: $ALLOWED_ORIGINS
+        actions:
+          search:
+            function: actions/search.js
+            web: 'raw'
+            annotations:
+              web-custom-options: true
+            runtime: nodejs:20
+          gensearch:
+            function: actions/gensearch.js
+            web: 'raw'
+            annotations:
+              web-custom-options: true
+            runtime: nodejs:20

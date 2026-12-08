@@ -12,8 +12,7 @@ Configure these rows in the block:
 
 | Key | Required | Default | Description |
 | --- | --- | --- | --- |
-| Base URL | Yes | `https://author-p152653-e1583760.adobeaemcloud.com/adobe/contentAI` | AEM Content AI API base URL, without a trailing slash. The block appends `/content-sources/search` and `/content-sources/gensearch`. |
-| API Key | Yes | — | Adobe Developer Console API Key (Client ID), restricted to the published MGB site origin. |
+| Proxy Base URL | Yes | — | Deployed App Builder proxy URL, without a trailing slash. The block appends `/search` and `/gensearch`. |
 | Content Source | Yes | `mgb` | Exact name of the indexed content source. |
 | Content Source Type | Yes | `ACQUISITION` | Exact source type; the API accepts `AEM_AUTHOR`, `AEM_PUBLISH`, `ACQUISITION`, or `CUSTOM`. |
 | Placeholder | No | `How can we help you?` | Search field placeholder and accessible label. |
@@ -23,22 +22,18 @@ Configure these rows in the block:
 | Results Layout | No | `card` | Initial results layout: `card` or `list`. |
 | Query Parameter | No | `q` | URL parameter used to prefill and share a search. |
 
-Search requests use `POST {Base URL}/content-sources/search` with vector and
-full-text query clauses; generative requests use
-`POST {Base URL}/content-sources/gensearch`. Both send
-`contentSource: { name, type }` and the `X-Api-Key` header. The API key is
-visible to site visitors in the published page, so use the API Key credential
-type intended for browser integrations and restrict its allowed domain to the
-published MGB site origin. The content source must allow public access for
-API-key authentication.
+Search requests use `POST {Proxy Base URL}/search`; generative requests use
+`POST {Proxy Base URL}/gensearch`. The proxy forwards the request to Adobe
+Content AI and adds `X-Api-Key` server-side. Never put the API key in the DA
+block or browser code. Store it as a secret in the App Builder action
+configuration. Restrict the proxy's allowed origins to the published MGB site,
+and ensure the acquisition source is public for API-key authentication.
 
-The base URL follows the AEM Content AI API server pattern
-`https://{bucket}.adobeaemcloud.com/adobe/contentAI`. For the MGB Cloud
-Manager environment provided, the default uses
-`author-p152653-e1583760.adobeaemcloud.com`; verify the environment tier with
-the Content AI API configuration if your setup uses a different bucket.
+The proxy reads its upstream Content AI base URL from the server-side
+`CONTENT_AI_BASE_URL` setting. For the MGB Cloud Manager environment, the
+documented API host pattern suggests
+`https://author-p152653-e1583760.adobeaemcloud.com/adobe/contentAI`; verify
+the bucket with the environment's Content AI API configuration.
 
-The DA.live page content is separate from this repository. Add the block to a
-page and configure its API Key in DA.live after the block is deployed. The
-source name, source type, and MGB API base URL are prefilled from the supplied
-Content AI configuration details.
+Deploy the proxy in `tools/content-ai-proxy` and set the returned base URL in
+the DA block. The source name and type default to `mgb` and `ACQUISITION`.

@@ -150,15 +150,7 @@
       {
         "component": "text",
         "name": "baseUrl",
-        "label": "Content AI Base URL",
-        "value": "https://author-p152653-e1583760.adobeaemcloud.com/adobe/contentAI",
-        "valueType": "string",
-        "required": true
-      },
-      {
-        "component": "text",
-        "name": "apiKey",
-        "label": "Content AI API Key",
+        "label": "Content AI Proxy Base URL",
         "valueType": "string",
         "required": true
       },
