@@ -21,6 +21,15 @@ import {
   loadTarget,
   applyTargetHeroMboxIfConfigured,
 } from './target.js';
+import { runExperimentation, runExperimentationLazy } from './experiment-loader.js';
+import cohortRules from './cohort-rules.js';
+import { runCohorts, rememberVisit, watchSignIn } from './cohorts.js';
+import { previewForce, listenForPicks } from './cohort-preview.js';
+
+const experimentationConfig = {
+  prodHost: 'www.massgeneralbrigham.org',
+  audiences: {},
+};
 
 /**
  * Builds hero block and prepends to main in a new section.
@@ -146,12 +155,18 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   doc.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  if (runExperimentation) {
+    await runExperimentation(doc, experimentationConfig);
+  }
   if (getMetadata('breadcrumbs').toLowerCase() === 'true') {
     doc.body.dataset.breadcrumbs = true;
   }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    const force = previewForce();
+    const cohort = runCohorts(main, cohortRules, { sampleRUM, getMetadata, force });
+    if (cohort) listenForPicks(force?.id || 'default');
     doc.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
@@ -177,6 +192,11 @@ async function loadLazy(doc) {
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  rememberVisit(cohortRules);
+  watchSignIn(cohortRules);
+  if (runExperimentationLazy) {
+    await runExperimentationLazy(doc, experimentationConfig);
+  }
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
@@ -195,6 +215,10 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   window.setTimeout(() => import('./delayed.js'), 3000);
+  if (new URLSearchParams(window.location.search).has('demo')) {
+    loadCSS(`${window.hlx.codeBasePath}/styles/cohort-panel.css`);
+    import('./cohort-panel.js').then((module) => module.default(cohortRules));
+  }
   // load anything that can be postponed to the latest here
 }
 
