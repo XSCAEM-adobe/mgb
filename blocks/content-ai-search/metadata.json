@@ -17,7 +17,7 @@
     "imagePattern": "optional result thumbnails"
   },
   "contentPattern": {
-    "structure": "Configuration rows for Content AI Base URL, API Key, Content Source, Content Source Type, search field and results options. Search results and generated answers are fetched at runtime.",
+    "structure": "Configuration rows for a server-side Content AI proxy URL, Content Source, Content Source Type, search field and results options. Search results and generated answers are fetched at runtime.",
     "buttonCount": "runtime",
     "imageCount": "runtime",
     "hasDescription": true,
@@ -32,7 +32,7 @@
   "memberVariantIds": [],
   "dataAdapter": {
     "module": "blocks/content-ai-search/content-ai-search.js",
-    "contract": "POST /content-sources/search and /content-sources/gensearch to the configured AEM Content AI API base URL with X-Api-Key",
+    "contract": "POST /search and /gensearch to the configured server-side proxy; API credentials stay server-side",
     "defaultSource": "MGB AEM Content AI ACQUISITION source"
   },
   "reuseGuidance": {

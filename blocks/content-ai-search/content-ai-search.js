@@ -1,6 +1,5 @@
 import { readBlockConfig } from '../../scripts/aem.js';
 
-const DEFAULT_BASE_URL = 'https://author-p152653-e1583760.adobeaemcloud.com/adobe/contentAI';
 const DEFAULT_CONTENT_SOURCE = 'mgb';
 const DEFAULT_CONTENT_SOURCE_TYPE = 'ACQUISITION';
 const MAX_RESULTS_SIZE = 50;
@@ -27,8 +26,7 @@ function readConfig(block) {
   const raw = readBlockConfig(block);
   const resultSize = Number.parseInt(raw['results-size'], 10);
   return {
-    baseUrl: String(raw['base-url'] || DEFAULT_BASE_URL).trim().replace(/\/+$/, ''),
-    apiKey: String(raw['api-key'] || '').trim(),
+    baseUrl: String(raw['base-url'] || '').trim().replace(/\/+$/, ''),
     contentSource: String(raw['content-source'] || DEFAULT_CONTENT_SOURCE).trim(),
     contentSourceType: String(raw['content-source-type'] || DEFAULT_CONTENT_SOURCE_TYPE).trim(),
     placeholder: String(raw.placeholder || 'How can we help you?').trim(),
@@ -67,13 +65,10 @@ function buildSearchQuery(query) {
   };
 }
 
-async function postJson(url, payload, apiKey, signal) {
+async function postJson(url, payload, signal) {
   const response = await fetch(url, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Api-Key': apiKey,
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
     signal,
   });
@@ -82,7 +77,7 @@ async function postJson(url, payload, apiKey, signal) {
 }
 
 async function fetchResults(config, query, cursor, signal) {
-  const data = await postJson(`${config.baseUrl}/content-sources/search`, {
+  const data = await postJson(`${config.baseUrl}/search`, {
     contentSource: { name: config.contentSource, type: config.contentSourceType },
     query: buildSearchQuery(query),
     queryOptions: {
@@ -91,16 +86,16 @@ async function fetchResults(config, query, cursor, signal) {
         ...(cursor ? { cursor } : {}),
       },
     },
-  }, config.apiKey, signal);
+  }, signal);
   if (!data || !Array.isArray(data.results)) throw new Error('Invalid Content AI search response');
   return data;
 }
 
 async function fetchAnswer(config, query, signal) {
-  const data = await postJson(`${config.baseUrl}/content-sources/gensearch`, {
+  const data = await postJson(`${config.baseUrl}/gensearch`, {
     contentSource: { name: config.contentSource, type: config.contentSourceType },
     query,
-  }, config.apiKey, signal);
+  }, signal);
   if (!data || typeof data !== 'object' || typeof data.result !== 'string') {
     throw new Error('Invalid Content AI answer response');
   }
@@ -470,7 +465,7 @@ export default function decorate(block) {
   }
 
   function isConfigured() {
-    return !!(config.baseUrl && config.apiKey && config.contentSource && config.contentSourceType);
+    return !!(config.baseUrl && config.contentSource && config.contentSourceType);
   }
 
   function updateUrl(value, push) {
@@ -498,7 +493,7 @@ export default function decorate(block) {
     toolbar.hidden = true;
     if (!isConfigured()) {
       resultsStatus.hidden = true;
-      resultsError.textContent = 'Add a domain-restricted API Key to enable search.';
+      resultsError.textContent = 'Add the Content AI proxy Base URL to enable search.';
       resultsError.hidden = false;
       return;
     }
@@ -531,7 +526,7 @@ export default function decorate(block) {
     answerStatus.hidden = false;
     if (!isConfigured()) {
       answerStatus.hidden = true;
-      answerError.textContent = 'Add a domain-restricted API Key to enable AI Mode.';
+      answerError.textContent = 'Add the Content AI proxy Base URL to enable AI Mode.';
       answerError.hidden = false;
       return;
     }
