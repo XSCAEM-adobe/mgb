@@ -1,0 +1,50 @@
+{
+  "variantName": "content-ai-search",
+  "baseBlock": "content-ai-search",
+  "canonicalModel": "content-ai-search",
+  "version": "1.0.0",
+  "created": "2026-12-07T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://main--citizens--aemxsc.aem.page/search?q=checking",
+    "originPage": "AI Search",
+    "sourceSelector": ".content-ai-search",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "medium",
+    "purpose": "Content AI search with Search Results and AI Mode tabs, card/list result layouts, generated answers, and linked sources",
+    "imagePattern": "optional result thumbnails"
+  },
+  "contentPattern": {
+    "structure": "Configuration rows for Content AI Base URL, Content Source, Content Source Type, search field and results options. Search results and generated answers are fetched at runtime.",
+    "buttonCount": "runtime",
+    "imageCount": "runtime",
+    "hasDescription": true,
+    "hasCTA": false
+  },
+  "options": [
+    "AI Search Mode Enabled",
+    "Results Size",
+    "Results Layout",
+    "Query Parameter"
+  ],
+  "memberVariantIds": [],
+  "dataAdapter": {
+    "module": "blocks/content-ai-search/content-ai-search.js",
+    "contract": "POST /search and /gensearch to the configured Content AI base URL",
+    "defaultSource": "Author-configured Content AI service"
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "site search experiences with optional AI-generated answers"
+    ],
+    "notSuitableFor": [
+      "offline search demos without a Content AI endpoint"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [],
+    "reuseCount": 0
+  }
+}
