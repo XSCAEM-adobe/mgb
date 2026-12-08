@@ -145,6 +145,88 @@
     ]
   },
   {
+    "id": "content-ai-search",
+    "fields": [
+      {
+        "component": "text",
+        "name": "baseUrl",
+        "label": "Content AI Base URL",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "contentSource",
+        "label": "Content Source",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "contentSourceType",
+        "label": "Content Source Type",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "placeholder",
+        "label": "Placeholder",
+        "value": "How can we help you?",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "disclaimerText",
+        "label": "Disclaimer Text",
+        "value": "AI-generated answers may be inaccurate. Please verify with the linked sources.",
+        "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "name": "aiSearchModeEnabled",
+        "label": "AI Search Mode Enabled",
+        "value": true,
+        "valueType": "boolean"
+      },
+      {
+        "component": "number",
+        "name": "resultsSize",
+        "label": "Results Size",
+        "value": 10,
+        "valueType": "number",
+        "validation": {
+          "numberMin": 1,
+          "numberMax": 50
+        }
+      },
+      {
+        "component": "select",
+        "name": "resultsLayout",
+        "label": "Results Layout",
+        "value": "card",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Cards",
+            "value": "card"
+          },
+          {
+            "name": "List",
+            "value": "list"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "name": "queryParameter",
+        "label": "Query Parameter",
+        "value": "q",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
@@ -246,6 +328,31 @@
         "component": "richtext",
         "name": "content",
         "label": "Content",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "target-offer",
+    "fields": [
+      {
+        "component": "text",
+        "name": "mboxName",
+        "label": "Target mbox name",
+        "value": "",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "exportId",
+        "label": "Export / offer id",
+        "value": "",
+        "valueType": "string"
+      },
+      {
+        "component": "richtext",
+        "name": "content",
+        "label": "Default content",
         "valueType": "string"
       }
     ]

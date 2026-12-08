@@ -207,6 +207,54 @@
           }
         },
         {
+          "title": "Content AI Search",
+          "id": "content-ai-search",
+          "model": "content-ai-search",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div class=\"content-ai-search\"><div><div><p>Base URL</p></div><div><p></p></div></div><div><div><p>Content Source</p></div><div><p></p></div></div><div><div><p>Content Source Type</p></div><div><p></p></div></div><div><div><p>Placeholder</p></div><div><p>How can we help you?</p></div></div><div><div><p>Disclaimer Text</p></div><div><p>AI-generated answers may be inaccurate. Please verify with the linked sources.</p></div></div><div><div><p>AI Search Mode Enabled</p></div><div><p>true</p></div></div><div><div><p>Results Size</p></div><div><p>10</p></div></div><div><div><p>Results Layout</p></div><div><p>card</p></div></div><div><div><p>Query Parameter</p></div><div><p>q</p></div></div></div>",
+              "fields": [
+                {
+                  "name": "baseUrl",
+                  "selector": ".content-ai-search > div:nth-child(1) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "contentSource",
+                  "selector": ".content-ai-search > div:nth-child(2) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "contentSourceType",
+                  "selector": ".content-ai-search > div:nth-child(3) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "placeholder",
+                  "selector": ".content-ai-search > div:nth-child(4) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "disclaimerText",
+                  "selector": ".content-ai-search > div:nth-child(5) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "aiSearchModeEnabled",
+                  "selector": ".content-ai-search > div:nth-child(6) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "resultsSize",
+                  "selector": ".content-ai-search > div:nth-child(7) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "resultsLayout",
+                  "selector": ".content-ai-search > div:nth-child(8) > div:nth-child(2) > p"
+                },
+                {
+                  "name": "queryParameter",
+                  "selector": ".content-ai-search > div:nth-child(9) > div:nth-child(2) > p"
+                }
+              ]
+            }
+          }
+        },
+        {
           "title": "Fragment",
           "id": "fragment",
           "model": "fragment",
@@ -341,6 +389,30 @@
                 {
                   "name": "content",
                   "selector": "div:nth-child(2)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Target offer",
+          "id": "target-offer",
+          "model": "target-offer",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div class=\"target-offer\"><span class=\"target-offer-export-id\" hidden></span><div class=\"target-offer-config\"><div><p class=\"target-offer-mbox\"></p></div></div><div class=\"target-offer-default\"><div><p>Default content</p></div></div></div>",
+              "fields": [
+                {
+                  "name": "exportId",
+                  "selector": "span.target-offer-export-id"
+                },
+                {
+                  "name": "mboxName",
+                  "selector": "p.target-offer-mbox"
+                },
+                {
+                  "name": "content",
+                  "selector": "div.target-offer-default"
                 }
               ]
             }
